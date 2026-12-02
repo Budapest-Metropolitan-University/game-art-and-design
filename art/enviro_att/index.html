@@ -46,7 +46,7 @@ table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
 .field{border-bottom:2px solid var(--line);padding:10px 0 14px;display:flex;gap:24px;align-items:baseline}
 .field b{font-family:'Space Mono',monospace;font-size:21px;color:var(--mid);font-weight:400;min-width:250px;text-transform:uppercase;letter-spacing:1px}
 .field span{font-size:25px;line-height:1.3}
-.img{position:relative;border-radius:8px;overflow:hidden;background:#000;min-height:0}.img img{width:100%;height:100%;object-fit:cover;display:block}.img span{position:absolute;left:0;bottom:0;right:0;padding:8px 12px;font:18px/1.3 'Space Mono',monospace;color:#eeebe3;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.img{position:relative;border-radius:8px;overflow:hidden;background:#000;min-height:0}.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.img span{position:absolute;left:0;bottom:0;right:0;padding:8px 12px;font:18px/1.3 'Space Mono',monospace;color:#eeebe3;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 #bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;color:#b9bfba;font:14px 'Space Mono',monospace;opacity:.15;transition:opacity .2s}
 #bar:hover,body.touch #bar{opacity:1}
 #bar button{background:#232a27;color:#eeebe3;border:0;border-radius:4px;padding:8px 16px;font:inherit;cursor:pointer}
@@ -274,12 +274,12 @@ table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
     <div class="card" style="justify-content:flex-start">
       <h3>Valós vagy kitalált?</h3>
       <p>Létező helyre épülsz (svájci hegyi út, japán vidéki híd, nigériai benzinkút), vagy kitalálsz egyet? A kitaláltnak is kell egy valós alap: ebből jön a hitelesség.</p>
-      <div class="ph" style="flex:1;min-height:220px">KÉP: valós benzinkút-fotók (Environment_Igeret, 4–7. dia)</div>
+      <div class="img" style="flex:1;min-height:220px"><img src="img/benzinkut_valos.jpg" alt="valós benzinkutak · Environment_Igeret, 8. dia · scoutproductions.co.uk" style="object-fit:contain"><span>valós benzinkutak · Environment_Igeret, 8. dia · scoutproductions.co.uk</span></div>
     </div>
     <div class="card n" style="justify-content:flex-start">
       <h3>Realisztikus vagy stilizált?</h3>
       <p>A stílus határozza meg, mennyi részlet kell, és mi lehet egyszerűsítve. Formák: sarkos vagy lekerekített? Kopott vagy újszerű?</p>
-      <div class="ph" style="flex:1;min-height:220px">KÉP: stilizált rendőrörs-belsők (Environment_Igeret, 27. dia)</div>
+      <div class="img" style="flex:1;min-height:220px"><img src="img/rendorors_stilizalt.jpg" alt="stilizált rendőrörs-belsők · Environment_Igeret, 27. dia" style="object-fit:contain"><span>stilizált rendőrörs-belsők · Environment_Igeret, 27. dia</span></div>
     </div>
   </div>
   <p class="muted" style="font-size:26px">Referencia: 6–9 kép, mindegyik forrással és megjegyzéssel, jelölve, mit veszel át belőle · 1 paletta: 5±2 szín</p>
@@ -309,7 +309,7 @@ table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
       <p class="tag">Az ígéret</p>
       <p><b>Benzinkút:</b> épített, kicsi, egy tető alatt minden. A teljes helyszín belátható – a játékos is látható.</p>
       <p><b>Erdő:</b> természetes, a lépték elnyeli a játékost. A fák törzse ismétlődik, nincs egyértelmű irány.</p>
-      <div class="ph" style="height:250px;margin-top:8px">KÉP: benzinkút alaprajzok (Environment_Igeret, 9. dia)</div>
+      <div class="img" style="height:250px;margin-top:8px"><img src="img/benzinkut_alaprajz.jpg" alt="benzinkút-alaprajzok · Environment_Igeret, 9. dia" style="object-fit:contain"><span>benzinkút-alaprajzok · Environment_Igeret, 9. dia</span></div>
     </div>
   </div>
   <p class="foot"></p>
@@ -340,7 +340,7 @@ table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
     <div class="ex">
       <p class="tag">Az ígéret</p>
       <p>1960 körüli Svájc: a benzinkutak formája, a zománctáblák, a feliratok betűi. Ősz – avar, köd, korán sötétedik.</p>
-      <div class="ph" style="flex:1;min-height:300px">KÉP: régi kutak és benzinkutak (Environment_Igeret, 10–11. dia)</div>
+      <div class="img" style="flex:1;min-height:300px"><img src="img/regi_benzinkutak.jpg" alt="régi benzinkutak · Environment_Igeret, 10. dia" style="object-fit:contain"><span>régi benzinkutak · Environment_Igeret, 10. dia</span></div>
     </div>
   </div>
   <p class="foot"></p>
@@ -374,9 +374,9 @@ table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
   <h2>A hangulat-réteg változó, nem díszlet</h2>
   <p style="width:1600px">Ugyanaz a helyszín több változatban. A kérdés minden változatnál: <b>mit változtat a játékon?</b></p>
   <div class="row" style="flex:1">
-    <div style="display:flex;flex-direction:column;gap:16px"><div class="ph" style="flex:1">KÉP: benzinkút nappal</div><p><b>Nappal</b> – minden látszik, a játékos is.</p></div>
-    <div style="display:flex;flex-direction:column;gap:16px"><div class="ph" style="flex:1">KÉP: benzinkút alkonyatkor</div><p><b>Alkony</b> – hosszú árnyékok, felkapcsol a neon.</p></div>
-    <div style="display:flex;flex-direction:column;gap:16px"><div class="ph" style="flex:1">KÉP: benzinkút éjjel, esőben</div><p><b>Éjjel, eső</b> – a nyomok eltűnnek, a zaj elnyomja a lépteket.</p></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><div class="img" style="flex:1"><img src="img/benzinkut_nappal.jpg" alt="nappal · Environment_Igeret, 6. dia · scoutproductions.co.uk"><span>nappal · Environment_Igeret, 6. dia · scoutproductions.co.uk</span></div><p><b>Nappal</b> – minden látszik, a játékos is.</p></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><div class="img" style="flex:1"><img src="img/benzinkut_alkony.jpg" alt="alkony · Environment_Igeret, 10. dia"><span>alkony · Environment_Igeret, 10. dia</span></div><p><b>Alkony</b> – hosszú árnyékok, felkapcsol a neon.</p></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><div class="img" style="flex:1"><img src="img/benzinkut_ejjel.jpg" alt="éjjel · Environment_Igeret, 6. dia · scoutproductions.co.uk"><span>éjjel · Environment_Igeret, 6. dia · scoutproductions.co.uk</span></div><p><b>Éjjel, eső</b> – a nyomok eltűnnek, a zaj elnyomja a lépteket.</p></div>
   </div>
   <p class="foot"></p>
 </section>
@@ -405,7 +405,7 @@ table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
       <p class="tag">Az ígéret</p>
       <p><b>Benzinkút:</b> a benzinkutas naplója, falitérkép (rajta a nyom), újság, cetlik.</p>
       <p><b>Rendőrörs:</b> faburkolat, iratszekrények, egy íróasztal, amelyen az ügy aktái halmozódnak.</p>
-      <div class="ph" style="height:240px;margin-top:8px">KÉP: rendőrörs-belsők (Environment_Igeret, 20–26. dia)</div>
+      <div class="img" style="height:240px;margin-top:8px"><img src="img/rendorors_belso.jpg" alt="rendőrörs-belső · Environment_Igeret, 24. dia · scoutproductions.co.uk" style="object-fit:contain"><span>rendőrörs-belső · Environment_Igeret, 24. dia · scoutproductions.co.uk</span></div>
     </div>
   </div>
   <p class="foot"></p>
@@ -439,7 +439,7 @@ table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
       <p class="tag">Az ígéret</p>
       <p><b>Erdő:</b> hol téved el a játékos, és mi vezeti ki? Egy tisztás, egy patak, egy messziről látszó fény?</p>
       <p><b>Országút:</b> egyetlen vezetővonal, a benzinkút neonja a végén.</p>
-      <div class="ph" style="flex:1;min-height:220px">KÉP: erdőtérképek, vázlatok (Environment_Igeret, 17–18. dia)</div>
+      <div class="img" style="flex:1;min-height:220px"><img src="img/erdo_terkep.jpg" alt="erdőtérképek, vázlatok · Environment_Igeret, 17. dia · Amanita Design" style="object-fit:contain"><span>erdőtérképek, vázlatok · Environment_Igeret, 17. dia · Amanita Design</span></div>
     </div>
   </div>
   <p class="foot"></p>
@@ -510,7 +510,7 @@ table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
       <div class="field"><b>Kulcsszó</b><span>fullasztó</span></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:20px;max-width:620px">
-      <div class="ph" style="flex:1">KÉP: hangulatkép / vázlat</div>
+      <div class="img" style="flex:1"><img src="img/benzinkut_hangulat.jpg" alt="hangulatkép · Environment_Igeret, 10. dia"><span>hangulatkép · Environment_Igeret, 10. dia</span></div>
       <p class="mono muted" style="font-size:20px">PALETTA</p>
       <div class="sw"><div style="background:#2e3a33"></div><div style="background:#4a4f4c"></div><div style="background:#e8742c"></div><div style="background:#e9e3d0"></div><div style="background:#a0462a"></div></div>
     </div>
