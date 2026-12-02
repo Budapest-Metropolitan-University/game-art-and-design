@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Pálfi Szabolcs / Claude">
+<title>Helyszínek attribútumai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--paper:#eeebe3;--card:#f8f6f0;--line:#d8d3c6;--ink:#1b1d1c;--mid:#5d625f;--night:#141816;--night2:#232a27;--fog:#b9bfba;--green:#3f6b55;--neon:#e8742c;--rust:#a0462a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0d0c;overflow:hidden;font-family:'Space Grotesk',Arial,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;padding:120px 128px 160px;display:flex;flex-direction:column;gap:48px;background:var(--paper);color:var(--ink)}
+#stage>section[hidden]{display:none!important}
+#stage h1,#stage h2,#stage h3,#stage p,#stage ul,#stage ol,#stage table{margin:0}
+#stage h1{font-size:120px;font-weight:600;line-height:1.02;letter-spacing:-2px}
+#stage h2{font-size:68px;font-weight:600;line-height:1.1}
+#stage h3{font-size:36px;font-weight:600;line-height:1.2}
+#stage p,#stage li{font-size:30px;line-height:1.4}
+#stage ul{padding-left:1.1em;display:flex;flex-direction:column;gap:10px}
+#stage a{color:inherit}
+.dark{background:var(--night)!important;color:var(--paper)!important}
+.mono{font-family:'Space Mono','Courier New',monospace}
+.kick{font-family:'Space Mono',monospace;font-size:26px!important;letter-spacing:2px;text-transform:uppercase;color:var(--neon)}
+.muted{color:var(--mid)}.dark .muted{color:var(--fog)}
+.row{display:flex;gap:40px}.row>*{flex:1;min-width:0}
+.card{background:var(--card);border:2px solid var(--line);border-top:12px solid var(--green);border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.card.n{border-top-color:var(--neon)}.card.k{border-top-color:var(--ink)}.card.r{border-top-color:var(--rust)}
+.card p,.card li{font-size:27px}
+.dark .card{background:var(--night2);border-color:#333b37}
+.ph{border:3px dashed var(--fog);border-radius:8px;display:flex;align-items:flex-end;padding:20px;color:var(--mid);font-family:'Space Mono',monospace;font-size:22px;line-height:1.35;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(0,0,0,.025) 22px 44px)}
+.dark .ph{border-color:#3d4541;color:var(--fog);background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.03) 22px 44px)}
+.ex{border-left:12px solid var(--neon);background:var(--card);border-radius:8px;padding:28px 32px;display:flex;flex-direction:column;gap:10px}
+.ex p,.ex li{font-size:27px}
+.tag{font-family:'Space Mono',monospace;font-size:22px!important;color:var(--neon);letter-spacing:1px;text-transform:uppercase}
+table.t{border-collapse:collapse;width:100%}
+table.t th{font-size:22px;color:var(--mid);text-align:left;font-weight:500;padding:0 20px 12px 0;border-bottom:2px solid var(--ink)}
+table.t td{font-size:25px;line-height:1.3;padding:14px 20px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.t td:first-child{font-weight:600}
+table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
+.big{font-size:84px!important;font-weight:600;line-height:1.12!important}
+.num{font-family:'Space Mono',monospace;font-size:220px!important;line-height:1!important;color:var(--neon)}
+.foot{position:absolute;left:128px;bottom:60px;font-size:22px!important;color:var(--mid)}
+.dark .foot{color:#7d857f}
+.sw{display:flex;gap:0;height:96px;border-radius:8px;overflow:hidden}.sw div{flex:1}
+.field{border-bottom:2px solid var(--line);padding:10px 0 14px;display:flex;gap:24px;align-items:baseline}
+.field b{font-family:'Space Mono',monospace;font-size:21px;color:var(--mid);font-weight:400;min-width:250px;text-transform:uppercase;letter-spacing:1px}
+.field span{font-size:25px;line-height:1.3}
+.img{position:relative;border-radius:8px;overflow:hidden;background:#000;min-height:0}.img img{width:100%;height:100%;object-fit:cover;display:block}.img span{position:absolute;left:0;bottom:0;right:0;padding:8px 12px;font:18px/1.3 'Space Mono',monospace;color:#eeebe3;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;color:#b9bfba;font:14px 'Space Mono',monospace;opacity:.15;transition:opacity .2s}
+#bar:hover,body.touch #bar{opacity:1}
+#bar button{background:#232a27;color:#eeebe3;border:0;border-radius:4px;padding:8px 16px;font:inherit;cursor:pointer}
+@media print{html,body{overflow:visible;background:#fff}#stage{position:static;transform:none!important}#stage>section{position:relative;display:flex!important;page-break-after:always}#bar{display:none}}
+</style></head><body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="dark" style="justify-content:center;gap:40px">
+  <p class="kick">BA3 Game Art · Környezettervezés</p>
+  <h1>Helyszínek<br>attribútumai</h1>
+  <p style="font-size:44px;color:var(--fog)">A hely mint szereplő</p>
+  <p class="mono muted" style="font-size:24px;margin-top:40px">Esettanulmány: Papers, Please · Mintapélda: Az ígéret (Friedrich Dürrenmatt)</p>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2>Mi az attribútum?</h2>
+  <p style="width:1500px">A helyszín egy tulajdonsága, amelyet <b>tudatosan meghatározunk</b>: mekkora, mikor van, milyen a fénye, ki használja, merre lehet benne menni. A jól megtervezett hely kérdésekre válaszol – a játékosnak nem kell megkérdeznie.</p>
+  <div class="row" style="margin-top:24px">
+    <div class="card"><h3>Hol vagyok?</h3><p class="muted">típus, lépték, földrajz</p></div>
+    <div class="card"><h3>Mikor vagyok itt?</h3><p class="muted">napszak, évszak, korszak</p></div>
+    <div class="card"><h3>Ki járt itt előttem?</h3><p class="muted">funkció, nyomok</p></div>
+    <div class="card n"><h3>Merre menjek tovább?</h3><p class="muted">térlogika, tájékozódás</p></div>
+    <div class="card k"><h3>Mit érezzek itt?</h3><p class="muted">légkör, kontraszt</p></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2>Hat csoport</h2>
+  <div class="row">
+    <div class="card"><p class="tag">1</p><h3>Fizikai tulajdonságok</h3><p>típus, lépték, forma, sziluett, anyag</p></div>
+    <div class="card"><p class="tag">2</p><h3>Idő</h3><p>napszak, évszak, korszak, a hely kora, kopás</p></div>
+    <div class="card"><p class="tag">3</p><h3>Légkör</h3><p>fény, időjárás, színvilág, hang</p></div>
+  </div>
+  <div class="row">
+    <div class="card"><p class="tag">4</p><h3>Funkció és lakók</h3><p>kié, mire használják, milyen nyomokat hagytak</p></div>
+    <div class="card n"><p class="tag">5</p><h3>Játékmenet</h3><p>térlogika, útvonalak, tájékozódási pontok, veszély és biztonság</p></div>
+    <div class="card k"><p class="tag">6</p><h3>Érzelmi hatás</h3><p>hogyan erősítik egymást – és mikor dolgoznak egymás ellen</p></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 4 -->
+<section class="dark" style="flex-direction:row;align-items:center;gap:80px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:32px">
+    <p class="kick">Esettanulmány</p>
+    <h1 style="font-size:104px">Papers, Please</h1>
+    <p style="font-size:40px">Egyetlen fülke –<br>és benne az egész játék.</p>
+    <p class="mono muted" style="font-size:24px">Lucas Pope, 2013</p>
+  </div>
+  <div class="img" style="width:900px;height:506px;flex:none"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/239030/ss_9a3659d39c5099e2e1689a83d90adb0c985bf7a0.1920x1080.jpg" alt="Papers, Please – felül az átkelő, alul a fülke asztala" loading="lazy"><span>Papers, Please – felül az átkelő, alul a fülke asztala · forrás: Steam</span></div>
+  <p class="foot"></p>
+</section>
+
+<!-- 5 -->
+<section style="gap:32px">
+  <h2>Papers, Please – attribútumonként</h2>
+  <table class="t">
+    <tr><th style="width:20%">Attribútum</th><th style="width:38%">Mi van a helyszínen?</th><th>Mit csinál a játékban?</th></tr>
+    <tr><td>Lépték</td><td>szűk határőrfülke, egyetlen asztal</td><td>minden kéznél van: az asztal maga a játéktér</td></tr>
+    <tr><td>Hely és korszak</td><td>kitalált kelet-európai ország, Arstotzka; Grestin határátkelője, 1982</td><td>hidegháborús bürokrácia: pecsét, papír, szabálykönyv</td></tr>
+    <tr><td>Idő</td><td>napról napra, műszakról műszakra</td><td>időnyomás: több utas, több fizetés</td></tr>
+    <tr><td>Légkör</td><td>fakó barnák és szürkék, tompa pecséthang</td><td>fullasztó egyhangúság, amelyet minden új szabály szigorít</td></tr>
+    <tr><td>Funkció és lakók</td><td>felül a sorban állók, az őrök, a fal; alul a munkaasztal</td><td>két nézet: a világ és a munka</td></tr>
+    <tr><td>Érzelmi hatás</td><td>a nap végén a család számlái</td><td>minden döntésnek ára van</td></tr>
+  </table>
+  <p class="foot"></p>
+</section>
+
+<!-- 6 -->
+<section class="dark" style="justify-content:center;gap:56px">
+  <p class="big" style="width:1500px">A helyszín itt nem a játék háttere, hanem maga a <span style="color:var(--neon)">játékszabály</span>.</p>
+  <p style="font-size:36px;color:var(--fog)">Kérdés a saját helyszínedhez: melyik tárgy, melyik sarok hordozza a játékot?</p>
+  <p class="foot"></p>
+</section>
+
+<!-- 6a -->
+<section style="flex-direction:row;gap:64px">
+  <div style="width:620px;display:flex;flex-direction:column;gap:24px;flex:none">
+    <p class="kick">További példa</p>
+    <h2>Inside</h2>
+    <p class="mono muted" style="font-size:24px">Playdead, 2016</p>
+    <div class="img" style="flex:1"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304430/ss_82584c66b8ff7d935481e753596ab36d9b5e9fb7.1920x1080.jpg" alt="Inside – a kisfiú és a kereső fénysugár" loading="lazy"><span>Inside – a kisfiú és a kereső fénysugár · forrás: Steam</span></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:32px;padding-top:8px">
+    <table class="t">
+      <tr><th style="width:26%">Attribútum</th><th style="width:37%">Mi van a helyszínen?</th><th>Mit csinál a játékban?</th></tr>
+      <tr><td>Lépték</td><td>egy kisfiú óriási csarnokokban, gépek és tömegek között</td><td>kiszolgáltatottság: a hely mindig nagyobb nálad</td></tr>
+      <tr><td>Színvilág</td><td>szinte színtelen szürkék; a fiú piros pólója</td><td>a játékos szeme mindig megtalálja a figurát</td></tr>
+      <tr><td>Fény</td><td>zseblámpák, reflektorok, sötét zugok</td><td>a fénykör a veszély, a sötét a rejtekhely</td></tr>
+      <tr><td>Funkció és lakók</td><td>erdő, tanya, város, föld alatti létesítmény – névtelen, irányított emberek</td><td>a történetet csak a helyek mondják el, szöveg nélkül</td></tr>
+      <tr><td>Térlogika</td><td>oldalnézet, egyirányú haladás balról jobbra</td><td>a feladvány mindig a következő helyiség</td></tr>
+    </table>
+    <div class="ex"><p class="tag">Tanulság</p><p>Kevés attribútum, következetesen végigvive: lépték, fény, egyetlen kiemelő szín.</p></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 6a2 -->
+<section style="gap:40px">
+  <h2>Inside – az út helyszínei</h2>
+  <p style="width:1600px">A játék egyetlen út: kintről befelé, a természetből az épített térbe, a felszínről a víz alá. Minden helyszín másra tanít.</p>
+  <div style="display:flex;gap:16px;align-items:stretch;flex:1">
+    <div class="card" style="flex:1"><p class="tag">1</p><h3>Erdő</h3><p>éjszaka; őrök zseblámpával, kutyák, reflektoros autók</p></div>
+    <div class="card" style="flex:1"><p class="tag">2</p><h3>Sertésfarm</h3><p>eső, sár, döglött és megvadult disznók</p></div>
+    <div class="card" style="flex:1"><p class="tag">3</p><h3>Kisváros</h3><p>látszólag elhagyott; sorban vonuló, irányított emberek</p></div>
+    <div class="card" style="flex:1"><p class="tag">4</p><h3>Föld alatti létesítmény</h3><p>elárasztott termek, lökéshullám-csarnok</p></div>
+    <div class="card" style="flex:1"><p class="tag">5</p><h3>Víz alatti labor</h3><p>tudósok, kísérletek, a gömb alakú kamra</p></div>
+    <div class="card n" style="flex:1"><p class="tag">6</p><h3>Tengerpart</h3><p>füves part, fényben fürdik – az első igazán nyitott tér</p></div>
+  </div>
+  <div class="row" style="gap:16px;height:160px;flex:none;margin-bottom:24px">
+    <div class="ph">KÉP: erdő</div><div class="img" style=""><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304430/ss_8b67b9a40e620c7316df60cb5a783820f77b935c.1920x1080.jpg" alt="sertésfarm" loading="lazy"><span>sertésfarm · forrás: Steam</span></div><div class="img" style=""><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304430/ss_b15d0a5c037198b5b9db6a82fedf5018f1b43de5.1920x1080.jpg" alt="kisváros" loading="lazy"><span>kisváros · forrás: Steam</span></div><div class="img" style=""><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304430/ss_c8cd5a5efd4050faeb87e7e7ade65adb31752237.1920x1080.jpg" alt="elárasztott terem" loading="lazy"><span>elárasztott terem · forrás: Steam</span></div><div class="img" style=""><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304430/ss_a99d452b35944307eee85ff3fb9fe5ec8b32a23e.1920x1080.jpg" alt="víz alatti labor" loading="lazy"><span>víz alatti labor · forrás: Steam</span></div><div class="ph">KÉP: tengerpart</div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 6a3 -->
+<section style="gap:28px">
+  <h2>Inside – négy helyszín, attribútumonként</h2>
+  <table class="t">
+    <tr><th style="width:14%">Attribútum</th><th style="width:21.5%">Erdő</th><th style="width:21.5%">Sertésfarm</th><th style="width:21.5%">Kisváros</th><th>Víz alatti labor</th></tr>
+    <tr><td>Típus</td><td>természetes, külső tér</td><td>vegyes: csűr, udvar, kukoricás</td><td>épített, külső: utcák, házfalak</td><td>épített, belső, föld alatt</td></tr>
+    <tr><td>Légkör</td><td>éjszakai sötét</td><td>eső, sáros talaj, köd</td><td>kihaltnak tűnő utcák</td><td>víz, hideg laborfény</td></tr>
+    <tr><td>Lakók</td><td>maszkos őrök, kutyák</td><td>parazitáktól megvadult disznók, tetemek</td><td>sorban vonuló, irányított emberek</td><td>tudósok, szirénszerű lény, a Huddle</td></tr>
+    <tr><td>Veszély</td><td>a fénykör: ha rád vetül, elkapnak</td><td>a megvadult állatok</td><td>kilógni a tömegből</td><td>a víz – amíg nincs légzőeszközöd</td></tr>
+    <tr><td>Amit a hely ad</td><td>víz: alámerülve elrejtőzhetsz</td><td>állatok és gépek mint eszközök</td><td>a tömeg mint álca</td><td>légzőeszköz: a víz bejárható lesz</td></tr>
+    <tr><td>Amit tanít</td><td>menekülj, rejtőzz</td><td>a környezet eszköz</td><td>illeszkedj be</td><td>egyre mélyebbre – befelé</td></tr>
+  </table>
+  <div class="ex"><p class="tag">Tanulság</p><p>Az attribútumok helyszínről helyszínre változnak, de egy irányba haladnak: kintről befelé, a sötétből a végső fényig. A helyszínek sorrendje maga a dramaturgia.</p></div>
+  <p class="foot"></p>
+</section>
+
+<!-- 6b -->
+<section style="flex-direction:row;gap:64px">
+  <div style="width:620px;display:flex;flex-direction:column;gap:24px;flex:none">
+    <p class="kick">További példa</p>
+    <h2>Vectronom</h2>
+    <p class="mono muted" style="font-size:24px">Ludopium / ARTE, 2019</p>
+    <p style="font-size:24px">Játék- és pályatervezők között: <b>Bálint Márk</b> és <b>Droste György</b> (Cologne Game Lab)</p>
+    <div class="img" style="flex:1"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/925460/ss_52b49c4be11346d9dc7fe751690192579ea117e1.1920x1080.jpg" alt="Vectronom – lebegő pálya a semmiben" loading="lazy"><span>Vectronom – lebegő pálya a semmiben · forrás: Steam</span></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:32px;padding-top:8px">
+    <table class="t">
+      <tr><th style="width:26%">Attribútum</th><th style="width:37%">Mi van a helyszínen?</th><th>Mit csinál a játékban?</th></tr>
+      <tr><td>Típus</td><td>elvont tér: geometrikus lapok lebegnek az ürességben</td><td>nincs „hol vagyok?” – csak a pálya formája számít</td></tr>
+      <tr><td>Idő</td><td>a pálya ütemre változik: lapok tűnnek fel és el a zenére</td><td>a helyszín ideje maga a ritmus</td></tr>
+      <tr><td>Forma</td><td>izometrikus nézet, kockák</td><td>térbeli csapdák: a nézet becsaphatja a szemet</td></tr>
+      <tr><td>Légkör</td><td>élénk színhullámok, elektronikus zene</td><td>a hang nem kísérőzene, hanem a pálya irányítója</td></tr>
+      <tr><td>Funkció és lakók</td><td>nincsenek – csak a játékos kockája</td><td>az egész figyelem a mozgó térre irányul</td></tr>
+    </table>
+    <div class="ex"><p class="tag">Tanulság</p><p>A helyszín nemcsak díszlet, hanem mozoghat is. Az elvont tér is tervezett: ott a forma, a ritmus és a szín viszi az attribútumokat.</p></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 6c -->
+<section style="flex-direction:row;gap:64px">
+  <div style="width:620px;display:flex;flex-direction:column;gap:24px;flex:none">
+    <p class="kick">További példa</p>
+    <h2>Rain World</h2>
+    <p class="mono muted" style="font-size:24px">Videocult, 2017</p>
+    <div class="img" style="flex:1"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/312520/ss_ac9c5296916330c54c69302963d151ad261d6c14.1920x1080.jpg" alt="Rain World – elhagyott ipari romok" loading="lazy"><span>Rain World – elhagyott ipari romok · forrás: Steam</span></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:32px;padding-top:8px">
+    <table class="t">
+      <tr><th style="width:26%">Attribútum</th><th style="width:37%">Mi van a helyszínen?</th><th>Mit csinál a játékban?</th></tr>
+      <tr><td>A hely kora</td><td>elhagyott, elburjánzott ipari romváros</td><td>egy letűnt civilizáció nyomai – magyarázat nélkül</td></tr>
+      <tr><td>Időjárás</td><td>minden ciklus végén halálos zivatar; előtte elsötétül a háttér, remeg a föld</td><td>időnyomás: mire leszakad az eső, menedékben kell lenned</td></tr>
+      <tr><td>Veszély és biztonság</td><td>ritka, kijelölt menedékszobák</td><td>a menedék az egyetlen biztos pont – ott is ment a játék</td></tr>
+      <tr><td>Lakók</td><td>önállóan élő ökoszisztéma: ragadozók és prédák</td><td>a hely akkor is él, ha a játékos nem nézi</td></tr>
+      <tr><td>Térlogika</td><td>hatalmas, nem egyenes vonalú világ, alig van útmutatás</td><td>a tájékozódás maga a játék</td></tr>
+    </table>
+    <div class="ex"><p class="tag">Tanulság</p><p>Az időjárás itt nem hangulat-réteg, hanem szabály. Az ígéret esőjénél is kérdezd meg: mit változtat a játékon?</p></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 6d -->
+<section style="flex-direction:row;gap:64px">
+  <div style="width:700px;display:flex;flex-direction:column;gap:20px;flex:none">
+    <p class="kick">További példa</p>
+    <h2>Dave the Diver</h2>
+    <p class="mono muted" style="font-size:24px">Mintrocket (Nexon), 2023</p>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;min-height:0">
+      <div class="img" style=""><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/ss_bc9150385c6fcd41ac7195be36597469f54a792c.1920x1080.jpg" alt="felszín, nappal" loading="lazy"><span>felszín, nappal · forrás: Steam</span></div>
+      <div class="img" style=""><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/ss_7c86a17d545b6260ecdcfdd62622e49dcc9011bd.1920x1080.jpg" alt="sekély zóna" loading="lazy"><span>sekély zóna · forrás: Steam</span></div>
+      <div class="img" style=""><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/ss_92a713e2f0ce374a446367c57f962ef942b2c173.1920x1080.jpg" alt="mély zóna" loading="lazy"><span>mély zóna · forrás: Steam</span></div>
+      <div class="img" style=""><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/ss_783e1f6c2d4c358fb494d055c47c0e888922abd5.1920x1080.jpg" alt="szusiétterem, éjjel" loading="lazy"><span>szusiétterem, éjjel · forrás: Steam</span></div>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:28px;padding-top:8px">
+    <table class="t sm">
+      <tr><th style="width:24%">Attribútum</th><th style="width:38%">Mi van a helyszínen?</th><th>Mit csinál a játékban?</th></tr>
+      <tr><td>Napszak</td><td>nappal merülés a Blue Hole-ban, éjjel a szusiétterem</td><td>a napszak két helyszínre és két játékmódra osztja a napot</td></tr>
+      <tr><td>Változó tér</td><td>a Blue Hole elrendezése merülésről merülésre változik</td><td>nem lehet bemagolni: minden merülés felfedezés</td></tr>
+      <tr><td>Mélység és fény</td><td>mélységi zónák: a világos sekélyestől a sötét mélyig</td><td>a mélység maga a nehézségi fok</td></tr>
+      <tr><td>Lakók</td><td>több mint 200 féle tengeri élőlény, valós tengeri környezet mintájára</td><td>a lakók egyben zsákmány – és az étterem kínálata</td></tr>
+      <tr><td>Veszély</td><td>fogyó oxigén</td><td>ha kifogy, a zsákmány odavész: időnyomás a víz alatt</td></tr>
+      <tr><td>Stílus</td><td>pixelgrafika és 3D együtt</td><td>a figurák olvashatók, a tér mély marad</td></tr>
+    </table>
+    <div class="ex"><p class="tag">Tanulság</p><p>Két helyszín, egy kör: amit a tengerben szerzel, azt az étteremben használod fel. A helyszínek egymást táplálják.</p></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 7 -->
+<section class="dark" style="justify-content:center;gap:36px">
+  <p class="kick">Mintapélda végig az előadáson</p>
+  <h1>Az ígéret</h1>
+  <p style="font-size:34px;width:1400px;color:var(--fog)">Friedrich Dürrenmatt kisregénye (1958). Matthäi felügyelő ígéretet tesz egy anyának, hogy megtalálja a lánya gyilkosát – és egy országúti benzinkútnál várja őt, éveken át.</p>
+  <p style="font-size:56px;font-weight:600;margin-top:24px">Megszállottság. Homályos. Fullasztó.</p>
+  <div class="row" style="margin-top:24px">
+    <div class="card"><h3>Erdő</h3></div><div class="card"><h3>Országút</h3></div><div class="card n"><h3>Benzinkút</h3></div><div class="card k"><h3>Rendőrörs</h3></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 8 -->
+<section>
+  <h2>Az első két döntés</h2>
+  <div class="row" style="flex:1">
+    <div class="card" style="justify-content:flex-start">
+      <h3>Valós vagy kitalált?</h3>
+      <p>Létező helyre épülsz (svájci hegyi út, japán vidéki híd, nigériai benzinkút), vagy kitalálsz egyet? A kitaláltnak is kell egy valós alap: ebből jön a hitelesség.</p>
+      <div class="ph" style="flex:1;min-height:220px">KÉP: valós benzinkút-fotók (Environment_Igeret, 4–7. dia)</div>
+    </div>
+    <div class="card n" style="justify-content:flex-start">
+      <h3>Realisztikus vagy stilizált?</h3>
+      <p>A stílus határozza meg, mennyi részlet kell, és mi lehet egyszerűsítve. Formák: sarkos vagy lekerekített? Kopott vagy újszerű?</p>
+      <div class="ph" style="flex:1;min-height:220px">KÉP: stilizált rendőrörs-belsők (Environment_Igeret, 27. dia)</div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:26px">Referencia: 6–9 kép, mindegyik forrással és megjegyzéssel, jelölve, mit veszel át belőle · 1 paletta: 5±2 szín</p>
+  <p class="foot"></p>
+</section>
+
+<!-- 9 -->
+<section class="dark" style="flex-direction:row;align-items:center;gap:80px">
+  <p class="num">1</p>
+  <div style="display:flex;flex-direction:column;gap:24px"><h2>Fizikai tulajdonságok</h2><p style="color:var(--fog)">típus · lépték · forma · sziluett · anyag</p></div>
+  <p class="foot"></p>
+</section>
+
+<!-- 10 -->
+<section>
+  <h2>Típus, lépték, forma</h2>
+  <div class="row">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <ul>
+        <li><b>Típus:</b> épített tér (épület, szoba, udvar, út) vagy természetes tér (erdő, rét, folyópart)</li>
+        <li><b>Lépték:</b> mindig a játékos alakjához és a kamerához mérve – egy ajtó, egy lépcsőfok, egy pult magassága</li>
+        <li><b>Forma és sziluett:</b> felismerhető-e messziről, sötétben, egyetlen foltként?</li>
+        <li><b>Anyag és felület:</b> zománc, fa, beton, nedves aszfalt, avar</li>
+      </ul>
+    </div>
+    <div class="ex">
+      <p class="tag">Az ígéret</p>
+      <p><b>Benzinkút:</b> épített, kicsi, egy tető alatt minden. A teljes helyszín belátható – a játékos is látható.</p>
+      <p><b>Erdő:</b> természetes, a lépték elnyeli a játékost. A fák törzse ismétlődik, nincs egyértelmű irány.</p>
+      <div class="ph" style="height:250px;margin-top:8px">KÉP: benzinkút alaprajzok (Environment_Igeret, 9. dia)</div>
+    </div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 11 -->
+<section class="dark" style="flex-direction:row;align-items:center;gap:80px">
+  <p class="num">2</p>
+  <div style="display:flex;flex-direction:column;gap:24px"><h2>Idő</h2><p style="color:var(--fog)">napszak · évszak · korszak · a hely kora</p></div>
+  <p class="foot"></p>
+</section>
+
+<!-- 12 -->
+<section>
+  <h2>A hely ideje és kora</h2>
+  <div class="row">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <ul>
+        <li><b>Napszak, évszak:</b> fényirány, árnyékhossz, a növényzet és a talaj állapota</li>
+        <li><b>Korszak:</b> bútorok, feliratok betűi, gépek, anyagok – mind egy évtizedről árulkodik</li>
+        <li><b>A hely kora:</b> kopás, patina, javítások, rárakódott rétegek. Egy új és egy húszéves benzinkút nem ugyanaz a hely</li>
+      </ul>
+      <div class="row" style="gap:24px">
+        <div class="card"><p><b>Firewatch</b> (2016) – Wyoming, 1989 nyara: a napok a fény színében is elválnak egymástól.</p></div>
+        <div class="card"><p><b>Gone Home</b> (2013) – 1995, viharos éjszaka egy üres családi házban.</p></div>
+      </div>
+    </div>
+    <div class="ex">
+      <p class="tag">Az ígéret</p>
+      <p>1960 körüli Svájc: a benzinkutak formája, a zománctáblák, a feliratok betűi. Ősz – avar, köd, korán sötétedik.</p>
+      <div class="ph" style="flex:1;min-height:300px">KÉP: régi kutak és benzinkutak (Environment_Igeret, 10–11. dia)</div>
+    </div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 13 -->
+<section class="dark" style="flex-direction:row;align-items:center;gap:80px">
+  <p class="num">3</p>
+  <div style="display:flex;flex-direction:column;gap:24px"><h2>Légkör</h2><p style="color:var(--fog)">fény · időjárás · színvilág · hang</p></div>
+  <p class="foot"></p>
+</section>
+
+<!-- 14 -->
+<section>
+  <h2>Fény, időjárás, szín, hang</h2>
+  <div class="row">
+    <div class="card"><h3>Fény</h3><p>Irány, árnyék, világító felületek. A fény vezet: oda nézünk, ahol világos van.</p></div>
+    <div class="card"><h3>Időjárás</h3><p>Eső, szél, hó, köd: a látótávot és a hangokat is megváltoztatja.</p></div>
+    <div class="card"><h3>Színvilág</h3><p>Paletta 5±2 színből. Egy szín legyen a kiemelésé – ne használd másra.</p></div>
+    <div class="card"><h3>Hang</h3><p>Alapzaj (zümmögés, szél) és kiemelt hangok (recsegés, lépés, ajtó).</p></div>
+  </div>
+  <div class="row">
+    <div class="card k"><p><b>Inside</b> (Playdead, 2016) – szinte színtelen világ: a fény mutatja az utat, a sötét rejti a veszélyt.</p></div>
+    <div class="ex"><p class="tag">Az ígéret</p><p>Éjjel a neon az egyetlen biztos pont az országút mentén – és ez vezeti a játékost. Eső: a tócsák tükrözik a fényt. Hang: neon zümmögése, az erdő recsegése.</p></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 15 -->
+<section style="gap:36px">
+  <h2>A hangulat-réteg változó, nem díszlet</h2>
+  <p style="width:1600px">Ugyanaz a helyszín több változatban. A kérdés minden változatnál: <b>mit változtat a játékon?</b></p>
+  <div class="row" style="flex:1">
+    <div style="display:flex;flex-direction:column;gap:16px"><div class="ph" style="flex:1">KÉP: benzinkút nappal</div><p><b>Nappal</b> – minden látszik, a játékos is.</p></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><div class="ph" style="flex:1">KÉP: benzinkút alkonyatkor</div><p><b>Alkony</b> – hosszú árnyékok, felkapcsol a neon.</p></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><div class="ph" style="flex:1">KÉP: benzinkút éjjel, esőben</div><p><b>Éjjel, eső</b> – a nyomok eltűnnek, a zaj elnyomja a lépteket.</p></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 16 -->
+<section class="dark" style="flex-direction:row;align-items:center;gap:80px">
+  <p class="num">4</p>
+  <div style="display:flex;flex-direction:column;gap:24px"><h2>Funkció és lakók</h2><p style="color:var(--fog)">kié · mire használják · milyen nyomokat hagytak</p></div>
+  <p class="foot"></p>
+</section>
+
+<!-- 17 -->
+<section>
+  <h2>A tárgyak mesélnek</h2>
+  <p style="width:1600px">Környezeti történetmesélés: a tárgyak állapota és elrendezése elmondja, mi történt itt, és ki használja a helyet – szöveg nélkül.</p>
+  <div class="row">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <ul>
+        <li>Kié a hely? Mire használják – vagy mire használták régen?</li>
+        <li>Mi van rendben, és mi van elhanyagolva?</li>
+        <li>Mi hiányzik onnan, ahol lennie kellene?</li>
+      </ul>
+      <div class="card"><p><b>What Remains of Edith Finch</b> (2017) – a ház minden szobája egy családtag életét őrzi.</p></div>
+    </div>
+    <div class="ex">
+      <p class="tag">Az ígéret</p>
+      <p><b>Benzinkút:</b> a benzinkutas naplója, falitérkép (rajta a nyom), újság, cetlik.</p>
+      <p><b>Rendőrörs:</b> faburkolat, iratszekrények, egy íróasztal, amelyen az ügy aktái halmozódnak.</p>
+      <div class="ph" style="height:240px;margin-top:8px">KÉP: rendőrörs-belsők (Environment_Igeret, 20–26. dia)</div>
+    </div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 18 -->
+<section class="dark" style="flex-direction:row;align-items:center;gap:80px">
+  <p class="num">5</p>
+  <div style="display:flex;flex-direction:column;gap:24px"><h2>Játékmenet</h2><p style="color:var(--fog)">térlogika · tájékozódás · veszély és biztonság</p></div>
+  <p class="foot"></p>
+</section>
+
+<!-- 19 -->
+<section>
+  <h2>Térlogika és tájékozódás</h2>
+  <div class="row">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <ul>
+        <li><b>Bejáratok, útvonalak, zsákutcák</b></li>
+        <li><b>Vezetővonalak:</b> út, kerítés, villanyvezeték, fénysor – amerre a szem fut, arra megy a játékos</li>
+        <li><b>Tájékozódási pont:</b> messziről látható, egyedi forma</li>
+        <li><b>Ritmus:</b> nyitott és zárt terek váltakozása</li>
+        <li><b>Veszély és biztonság:</b> hol lehet megpihenni?</li>
+      </ul>
+      <div class="row" style="gap:24px">
+        <div class="card"><p><b>Journey</b> (2012) – a fénylő hegy az első perctől látszik.</p></div>
+        <div class="card"><p><b>Breath of the Wild</b> (2017) – a tornyok mindenhonnan láthatók.</p></div>
+      </div>
+    </div>
+    <div class="ex">
+      <p class="tag">Az ígéret</p>
+      <p><b>Erdő:</b> hol téved el a játékos, és mi vezeti ki? Egy tisztás, egy patak, egy messziről látszó fény?</p>
+      <p><b>Országút:</b> egyetlen vezetővonal, a benzinkút neonja a végén.</p>
+      <div class="ph" style="flex:1;min-height:220px">KÉP: erdőtérképek, vázlatok (Environment_Igeret, 17–18. dia)</div>
+    </div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 20 -->
+<section style="gap:32px">
+  <h2>Asset-lista: minden, ami használható</h2>
+  <p class="muted" style="font-size:26px">Példa: benzinkút (1960, Svájc)</p>
+  <table class="t">
+    <tr><th style="width:16%">Tárgy</th><th style="width:18%">Állapotok</th><th style="width:12%">Bemenet</th><th style="width:20%">Visszajelzés (hang, fény, mozgás)</th><th style="width:16%">Utalás</th><th>Kapcsolt logika</th></tr>
+    <tr><td>Ajtó</td><td>zárva / nyitva / kulcs kell</td><td>[E]</td><td>kattanás + mozgás</td><td>fény a résnél</td><td>raktár nyílik</td></tr>
+    <tr><td>Biztosítéktábla</td><td>be / ki</td><td>[E]</td><td>fény, neonzümmögés</td><td>–</td><td>jobban látsz, de könnyebben észrevesznek</td></tr>
+    <tr><td>Falitérkép</td><td>alap / jelölt</td><td>megnéz</td><td>közelkép</td><td>bekarikázott hely</td><td>új útvonal az erdőben</td></tr>
+    <tr><td>Neon</td><td>ég / villog / kialszik</td><td>–</td><td>zümmögés, fény</td><td>vezeti a játékost</td><td>a napszakhoz kötve</td></tr>
+    <tr><td>Szekrény</td><td>zárt / átkutatott</td><td>[E]</td><td>nyikorgás</td><td>–</td><td>rejtekhely</td></tr>
+  </table>
+  <p class="foot"></p>
+</section>
+
+<!-- 21 -->
+<section class="dark" style="flex-direction:row;align-items:center;gap:80px">
+  <p class="num">6</p>
+  <div style="display:flex;flex-direction:column;gap:24px"><h2>Érzelmi hatás</h2><p style="color:var(--fog)">az attribútumok összeadódnak – vagy szembeállnak</p></div>
+  <p class="foot"></p>
+</section>
+
+<!-- 22 -->
+<section>
+  <h2>Kulcsszóból attribútum</h2>
+  <p style="width:1600px">Az érzés nem egy attribútumból jön, hanem abból, hogy mindegyik ugyanabba az irányba húz.</p>
+  <div class="row">
+    <div class="card"><h3>Megszállottság</h3><p>ismétlődés: ugyanaz a hely újra és újra, egyre kopottabban</p></div>
+    <div class="card"><h3>Homályos</h3><p>köd, eső, rövid látótáv, elmosódó sziluettek</p></div>
+    <div class="card"><h3>Fullasztó</h3><p>szűk tér, alacsony mennyezet, záródó lombkorona</p></div>
+  </div>
+  <div class="ex">
+    <p class="tag">Kontraszt</p>
+    <p>A neon fénye az egyetlen biztos pont a sötét országúton – és pont ott leselkedik a veszély. Ha egy attribútum szembemegy a többivel, azt a játékos észreveszi: ez is eszköz.</p>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 23 -->
+<section>
+  <h2>Ellenőrzés: kapcsolat a játékmenettel</h2>
+  <div class="row" style="flex:1">
+    <div class="card"><p class="tag">1</p><h3>Mit tanul meg itt a játékos?</h3><p>mechanika, nyomolvasás</p></div>
+    <div class="card n"><p class="tag">2</p><h3>Milyen döntést kényszerít ki?</h3><p>az ígéret és a kétely között</p></div>
+    <div class="card k"><p class="tag">3</p><h3>Mi a rossz döntés következménye?</h3><p>elkerülhető vagy okos megoldással áthidalható?</p></div>
+  </div>
+  <p class="muted" style="font-size:26px">Ha egy attribútum egyik kérdéshez sem járul hozzá, gondold újra – vagy hagyd el.</p>
+  <p class="foot"></p>
+</section>
+
+<!-- 24 -->
+<section style="gap:28px">
+  <h2>Helyszínkártya – kitöltött példa</h2>
+  <div class="row" style="gap:64px">
+    <div style="display:flex;flex-direction:column">
+      <div class="field"><b>Helyszín</b><span>Benzinkút az országút mentén</span></div>
+      <div class="field"><b>Egy mondatban</b><span>Itt vár Matthäi – és itt dől el, kiben bízik a játékos.</span></div>
+      <div class="field"><b>Típus, lépték</b><span>épített, kicsi; pult, két kút, raktár</span></div>
+      <div class="field"><b>Idő</b><span>1960 körül, Svájc; ősz; alkony és éjszaka</span></div>
+      <div class="field"><b>Légkör</b><span>eső, neon, zümmögés, tócsák tükre</span></div>
+      <div class="field"><b>Funkció, nyomok</b><span>tankolás, várakozás; napló, falitérkép</span></div>
+      <div class="field"><b>Térlogika</b><span>elöl bejárat, hátul raktár; az út mindkét irányba belátható</span></div>
+      <div class="field"><b>Kulcsszó</b><span>fullasztó</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px;max-width:620px">
+      <div class="ph" style="flex:1">KÉP: hangulatkép / vázlat</div>
+      <p class="mono muted" style="font-size:20px">PALETTA</p>
+      <div class="sw"><div style="background:#2e3a33"></div><div style="background:#4a4f4c"></div><div style="background:#e8742c"></div><div style="background:#e9e3d0"></div><div style="background:#a0462a"></div></div>
+    </div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 25 -->
+<section style="gap:28px">
+  <h2>Gyakorlat: helyszínkártya</h2>
+  <p>Válassz egy helyszínt (Az ígéretből vagy sajátot), és töltsd ki a kártyát. Minden mezőhöz tartozzon legalább egy referenciakép.</p>
+  <div class="row" style="gap:64px">
+    <div style="display:flex;flex-direction:column">
+      <div class="field"><b>Helyszín</b><span>&nbsp;</span></div>
+      <div class="field"><b>Egy mondatban</b><span>&nbsp;</span></div>
+      <div class="field"><b>Típus, lépték</b><span>&nbsp;</span></div>
+      <div class="field"><b>Idő</b><span>&nbsp;</span></div>
+      <div class="field"><b>Légkör</b><span>&nbsp;</span></div>
+      <div class="field"><b>Funkció, nyomok</b><span>&nbsp;</span></div>
+      <div class="field"><b>Térlogika</b><span>&nbsp;</span></div>
+      <div class="field"><b>Kulcsszó</b><span>&nbsp;</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px;max-width:620px">
+      <div class="card"><p><b>+ asset-lista</b> (5 tárgy, a táblázat szerint)</p></div>
+      <div class="card"><p><b>+ 3 hangulatváltozat</b> – mit változtat a játékon?</p></div>
+      <div class="card"><p><b>+ 6–9 referencia</b> forrással, megjegyzéssel; paletta 5±2 színből</p></div>
+    </div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 26 -->
+<section style="gap:36px">
+  <h2>Példajátékok és források</h2>
+  <div class="row">
+    <ul>
+      <li>Papers, Please – Lucas Pope, 2013</li>
+      <li>Firewatch – Campo Santo, 2016</li>
+      <li>Gone Home – The Fullbright Company, 2013</li>
+      <li>What Remains of Edith Finch – Giant Sparrow, 2017</li>
+      <li>Inside – Playdead, 2016</li>
+      <li>Vectronom – Ludopium / ARTE, 2019</li>
+      <li>Rain World – Videocult, 2017</li>
+      <li>Dave the Diver – Mintrocket (Nexon), 2023</li>
+      <li>Journey – thatgamecompany, 2012</li>
+      <li>The Legend of Zelda: Breath of the Wild – Nintendo, 2017</li>
+    </ul>
+    <ul>
+      <li>Friedrich Dürrenmatt: Az ígéret (1958)</li>
+      <li>Helyszínfotók: <a href="https://www.scoutproductions.co.uk">scoutproductions.co.uk</a></li>
+      <li>Játékképek: a kiadók Steam-oldalain közzétett képernyőképek</li>
+      <li>Környezeti vázlatok: Amanita Design</li>
+      <li>Saját anyag: Environment_Igeret; Az ígéret – Helyszín &amp; Karakter</li>
+    </ul>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 27 -->
+<section class="dark" style="justify-content:center">
+  <p class="big" style="width:1500px">Minden attribútum egy kérdésre adott <span style="color:var(--neon)">válasz</span>.</p>
+  <p class="foot"></p>
+</section>
+
+</div>
+<div id="bar"><button id="prev" aria-label="Előző dia">←</button><span id="num"></span><button id="next" aria-label="Következő dia">→</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
+S.forEach((s,j)=>{const f=s.querySelector('.foot');if(f)f.textContent='Helyszínek attribútumai · '+String(j+1).padStart(2,'0')});
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.hidden=j!==i);document.getElementById('num').textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen();}});
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+let x0=null;addEventListener('touchstart',e=>{document.body.classList.add('touch');x0=e.touches[0].clientX});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)go(n)});
+fit();let h=1;try{h=parseInt(location.hash.slice(1))||1}catch(e){}go(h-1);
+</script>
+</body></html>
