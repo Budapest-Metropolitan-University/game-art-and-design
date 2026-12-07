@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Pálfi Szabolcs / Claude">
+<title>ICVFX workshop – összefoglaló</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--paper:#eeebe3;--card:#f8f6f0;--line:#d8d3c6;--ink:#1b1d1c;--mid:#5d625f;--night:#141816;--night2:#232a27;--fog:#b9bfba;--green:#3f6b55;--neon:#e8742c;--rust:#a0462a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0d0c;overflow:hidden;font-family:'Space Grotesk',Arial,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;padding:120px 128px 160px;display:flex;flex-direction:column;gap:48px;background:var(--paper);color:var(--ink)}
+#stage>section[hidden]{display:none!important}
+#stage h1,#stage h2,#stage h3,#stage p,#stage ul,#stage ol,#stage table{margin:0}
+#stage h1{font-size:120px;font-weight:600;line-height:1.02;letter-spacing:-2px}
+#stage h2{font-size:68px;font-weight:600;line-height:1.1}
+#stage h3{font-size:36px;font-weight:600;line-height:1.2}
+#stage p,#stage li{font-size:30px;line-height:1.4}
+#stage ul{padding-left:1.1em;display:flex;flex-direction:column;gap:10px}
+#stage a{color:inherit}
+.dark{background:var(--night)!important;color:var(--paper)!important}
+.mono{font-family:'Space Mono','Courier New',monospace}
+.kick{font-family:'Space Mono',monospace;font-size:26px!important;letter-spacing:2px;text-transform:uppercase;color:var(--neon)}
+.muted{color:var(--mid)}.dark .muted{color:var(--fog)}
+.row{display:flex;gap:40px}.row>*{flex:1;min-width:0}
+.card{background:var(--card);border:2px solid var(--line);border-top:12px solid var(--green);border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.card.n{border-top-color:var(--neon)}.card.k{border-top-color:var(--ink)}.card.r{border-top-color:var(--rust)}
+.card p,.card li{font-size:27px}
+.dark .card{background:var(--night2);border-color:#333b37}
+.ph{border:3px dashed var(--fog);border-radius:8px;display:flex;align-items:flex-end;padding:20px;color:var(--mid);font-family:'Space Mono',monospace;font-size:22px;line-height:1.35;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(0,0,0,.025) 22px 44px)}
+.dark .ph{border-color:#3d4541;color:var(--fog);background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.03) 22px 44px)}
+.ex{border-left:12px solid var(--neon);background:var(--card);border-radius:8px;padding:28px 32px;display:flex;flex-direction:column;gap:10px}
+.ex p,.ex li{font-size:27px}
+.tag{font-family:'Space Mono',monospace;font-size:22px!important;color:var(--neon);letter-spacing:1px;text-transform:uppercase}
+table.t{border-collapse:collapse;width:100%}
+table.t th{font-size:22px;color:var(--mid);text-align:left;font-weight:500;padding:0 20px 12px 0;border-bottom:2px solid var(--ink)}
+table.t td{font-size:25px;line-height:1.3;padding:14px 20px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.t td:first-child{font-weight:600}
+table.t.sm td{font-size:23px;padding:10px 16px 10px 0}
+.big{font-size:84px!important;font-weight:600;line-height:1.12!important}
+.num{font-family:'Space Mono',monospace;font-size:220px!important;line-height:1!important;color:var(--neon)}
+.foot{position:absolute;left:128px;bottom:60px;font-size:22px!important;color:var(--mid)}
+.dark .foot{color:#7d857f}
+.sw{display:flex;gap:0;height:96px;border-radius:8px;overflow:hidden}.sw div{flex:1}
+.field{border-bottom:2px solid var(--line);padding:10px 0 14px;display:flex;gap:24px;align-items:baseline}
+.field b{font-family:'Space Mono',monospace;font-size:21px;color:var(--mid);font-weight:400;min-width:250px;text-transform:uppercase;letter-spacing:1px}
+.field span{font-size:25px;line-height:1.3}
+.img{position:relative;border-radius:8px;overflow:hidden;background:#000;min-height:0}.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.img span{position:absolute;left:0;bottom:0;right:0;padding:8px 12px;font:18px/1.3 'Space Mono',monospace;color:#eeebe3;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;color:#b9bfba;font:14px 'Space Mono',monospace;opacity:.15;transition:opacity .2s}
+#bar:hover,body.touch #bar{opacity:1}
+#bar button{background:#232a27;color:#eeebe3;border:0;border-radius:4px;padding:8px 16px;font:inherit;cursor:pointer}
+@media print{html,body{overflow:visible;background:#fff}#stage{position:static;transform:none!important}#stage>section{position:relative;display:flex!important;page-break-after:always}#bar{display:none}}
+</style></head><body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="dark" style="padding:0">
+  <div class="img" style="position:absolute;inset:0;border-radius:0"><img src="img/cimlap.jpg" alt="A LED-fal és a mennyezeti panel az ASTRA Stúdióban"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,17,16,.92) 0,rgba(14,17,16,.75) 45%,rgba(14,17,16,.1) 80%)"></div>
+  <div style="position:relative;padding:120px 128px;display:flex;flex-direction:column;gap:36px;height:100%;justify-content:center">
+    <p class="kick">MA2 Médiatervezés 3 · Film MA2 operatőr</p>
+    <h1>ICVFX<br>workshop</h1>
+    <p style="font-size:44px;color:var(--fog)">ASTRA Stúdió, Fót · 2026. december 3–4.</p>
+    <p class="mono muted" style="font-size:24px;margin-top:30px">Összefoglaló a vizsga előtt</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2>Mi volt a feladat?</h2>
+  <div class="row" style="flex:1">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <p>Látványtervező és operatőr hallgatók közös csapatokban terveztek meg és forgattak le egy-egy jelenetet a LED-fal előtt.</p>
+      <div class="ex"><p class="tag">In-camera VFX</p><p>A háttér nem utómunkában kerül a képbe, hanem <b>a felvétel pillanatában</b>, a kamerával együtt. Amit a monitoron látunk, az a kész kép.</p></div>
+      <p class="muted">Két forgatási nap, négy elkészült munka és egy pluszfelvétel.</p>
+    </div>
+    <div class="img"><img src="img/studio_attekintes.jpg" alt="A stúdió áttekintő képe"><span>A stúdió a forgatás közben</span></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 3 -->
+<section class="dark">
+  <h2>A fal mögött</h2>
+  <div class="row" style="flex:1">
+    <div class="img"><img src="img/iranyitopult.jpg" alt=""><span>Irányítópult (brain bar): innen kapja a fal a képet</span></div>
+    <div class="img" style="flex:.55"><img src="img/ledpanel_hatul.jpg" alt=""><span>A LED-panelek hátulról</span></div>
+    <div class="img" style="flex:.55"><img src="img/aramelosztas.jpg" alt=""><span>Áramelosztás</span></div>
+  </div>
+  <p class="muted" style="font-size:28px">Valós idejű grafikus motor, kameraérzékelés, panelek és áramellátás: a fal egy teljes szakmai részleg, saját stábbal.</p>
+  <p class="foot"></p>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2>Eszközök a forgatáson</h2>
+  <div class="row" style="gap:56px">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p class="tag">Kamera</p>
+      <table class="t"><tr><td>Arri Amira</td><td>1</td></tr><tr><td>DZO Vespid Prime objektívszett</td><td>6</td></tr><tr><td>O'Connor 2560 fej</td><td>1</td></tr><tr><td>Tilta Nucleus-M élességállító</td><td>1</td></tr><tr><td>Vaxis Storm 2000 vezeték nélküli kép</td><td>1</td></tr><tr><td>Csúszka (slider), skateboard dolly</td><td>1</td></tr></table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p class="tag">Fény</p>
+      <table class="t"><tr><td>Skypanel S60C</td><td>2</td></tr><tr><td>Wolfram 5 kW / 2 kW / 1 kW / 650 W</td><td>2–2</td></tr><tr><td>Astera Titan csőlámpa</td><td>4</td></tr><tr><td>8×8 keret, Ultrabounce, Silent grid</td><td>2+1+1</td></tr><tr><td>C-stand</td><td>10</td></tr><tr><td>Homokzsák</td><td>10</td></tr></table>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p class="tag">Áram</p>
+      <table class="t"><tr><td>3×32 A osztóláda</td><td>1</td></tr><tr><td>16 A „csirke”</td><td>20</td></tr><tr><td>32 A kábel, 15 m</td><td>2</td></tr><tr><td>Bebob 290 Wh akku</td><td>4</td></tr></table>
+    </div>
+  </div>
+  <p class="muted" style="font-size:26px">A LED-fal a háttér és a fény egy része, de a szereplőt továbbra is hagyományos lámpákkal világítjuk.</p>
+  <p class="foot"></p>
+</section>
+
+<!-- 5 -->
+<section>
+  <div style="display:flex;align-items:baseline;gap:32px"><p class="num" style="font-size:120px!important">01</p><div><h2>Lucy</h2><p class="muted">Varga Szilárd · egy jelenet</p></div></div>
+  <div class="row" style="flex:1">
+    <div class="img"><img src="img/lucy_1.jpg" alt=""></div>
+    <div class="img"><img src="img/lucy_2.jpg" alt=""></div>
+    <div class="img"><img src="img/lucy_3.jpg" alt=""></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 6 -->
+<section class="dark">
+  <div style="display:flex;align-items:baseline;gap:32px"><p class="num" style="font-size:120px!important">02</p><div><h2>Koponya sivatag</h2><p class="muted">Reischl Krisztián · egy jelenet</p></div></div>
+  <div class="row" style="flex:1">
+    <div class="img"><img src="img/koponya_1.jpg" alt=""></div>
+    <div class="img"><img src="img/koponya_2.jpg" alt=""></div>
+    <div class="img" style="flex:.6"><img src="img/koponya_3.jpg" alt=""></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 7 -->
+<section>
+  <div style="display:flex;align-items:baseline;gap:32px"><p class="num" style="font-size:120px!important">03</p><div><h2>Átverés</h2><p class="muted">Hora Dani · egy jelenet</p></div></div>
+  <div class="row" style="flex:1">
+    <div class="img"><img src="img/atveres_1.jpg" alt=""></div>
+    <div class="img"><img src="img/atveres_2.jpg" alt=""></div>
+    <div class="img"><img src="img/atveres_3.jpg" alt=""></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 8 -->
+<section class="dark">
+  <div style="display:flex;align-items:baseline;gap:32px"><p class="num" style="font-size:120px!important">04</p><div><h2>Egyedül</h2><p class="muted">Thorvin Vogel · három jelenet</p></div></div>
+  <div class="row" style="flex:1">
+    <div class="img"><img src="img/egyedul_1.jpg" alt=""></div>
+    <div class="img"><img src="img/egyedul_2.jpg" alt=""><span>Így látta a kamera</span></div>
+    <div class="img"><img src="img/egyedul_3.jpg" alt=""></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 9 -->
+<section>
+  <div><p class="kick">Pluszfelvétel</p><h2>Autó vetített háttér előtt</h2></div>
+  <div class="row" style="flex:1">
+    <div class="img"><img src="img/auto_1.jpg" alt=""><span>A felvett kép</span></div>
+    <div class="img"><img src="img/auto_2.jpg" alt=""></div>
+    <div class="img"><img src="img/auto_3.jpg" alt=""></div>
+  </div>
+  <p style="font-size:28px">A háttérfelvételhez igazított autós beállítás, két különböző beállítással és felvétellel. Hora Dani kezdeményezésére, az ő felvételével és világításával.</p>
+  <p class="foot"></p>
+</section>
+
+<!-- 10 -->
+<section class="dark">
+  <h2>Amit a LED-fal megkövetel</h2>
+  <div class="row">
+    <div class="card"><p class="tag">Előgyártás</p><h3>A döntések a forgatás előtt születnek</h3><p>A háttérnek a forgatás napján késznek kell lennie. Ami a falon van, az lesz a képen.</p></div>
+    <div class="card n"><p class="tag">Fény</p><h3>A fal világít is</h3><p>A háttér színe és fénye a szereplőre is rávetül. A látványterv egyben világítási terv.</p></div>
+    <div class="card r"><p class="tag">Együttműködés</p><h3>Közös nyelv</h3><p>A látványtervező és az operatőr ugyanarra a képre dolgozik, a monitor előtt együtt döntenek.</p></div>
+  </div>
+  <div class="ex" style="background:var(--night2)"><p>Ez rokona annak, amit az animációban mondunk: <b>kétszer vágunk</b>, az elején és a végén. A virtuális produkcióban a látvány nagy része is az elején dől el.</p></div>
+  <p class="foot"></p>
+</section>
+
+<!-- 11 -->
+<section style="gap:30px">
+  <div><p class="kick">Mellékszál</p><h2>Fenntarthatóság</h2></div>
+  <div class="row" style="flex:1">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <div class="card"><h3>Ami mellette szól</h3><ul><li>nem kell a helyszínre utazni a stábbal</li><li>kevesebb díszletépítés, kevesebb hulladék</li><li>a virtuális díszlet újra felhasználható</li><li>gyorsabb átállás, kevesebb forgatási nap</li></ul></div>
+      <div class="card r"><h3>Ami ellene szól</h3><ul><li>a fal sok száz panelből áll, nagy az áramigénye</li><li>a hardver gyártása, cseréje és szállítása</li><li>a háttér elkészítéséhez szükséges számítás</li></ul></div>
+    </div>
+    <div class="img" style="flex:.9"><img src="img/sivatag.jpg" alt=""><span>A sivatagba nem kellett elutazni</span></div>
+  </div>
+  <p class="muted" style="font-size:24px">A mérleg attól függ, mit váltunk ki vele: egy távoli helyszínt igen, egy egyszerű stúdiójelenetet nem feltétlenül.</p>
+  <p class="foot"></p>
+</section>
+
+<!-- 12 -->
+<section class="dark">
+  <div><p class="kick">Mellékszál</p><h2>Mentálhigiéné</h2></div>
+  <div class="row" style="flex:1">
+    <div style="display:flex;flex-direction:column;gap:28px;flex:1.2">
+      <div class="row" style="gap:28px">
+        <div><p class="num" style="font-size:120px!important">35%</p><p style="font-size:24px">rossznak vagy nagyon rossznak ítéli a lelkiállapotát</p></div>
+        <div><p class="num" style="font-size:120px!important">64%</p><p style="font-size:24px">gondolkodik azon, hogy emiatt elhagyja a szakmát</p></div>
+      </div>
+      <p class="muted" style="font-size:22px">Film and TV Charity, Looking Glass felmérés, 2024 – brit film- és tévés stábok</p>
+      <div class="card"><h3>A LED-stúdió sajátosságai</h3><ul><li>zárt, sötét tér, nincs természetes fény, elvész az időérzék</li><li>órákon át erős, színes fény, a szem terhelése</li><li>valós idejű munka: mindenki a monitort nézi, mindenki egyszerre vár</li></ul></div>
+    </div>
+    <div class="card n" style="flex:.8"><h3>Ami segít</h3><ul><li>tervezett szünetek, kimenni a napra</li><li>víz, étkezés, rétegezett ruha</li><li>egyértelmű szerepek: ki dönt, ki szól</li><li>nyugodt hang a forgatáson</li><li>a nap végén zárás: mi sikerült, mi nem</li></ul></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 13 -->
+<section style="gap:32px">
+  <h2>Amire még figyelni kell</h2>
+  <div class="row" style="flex:1">
+    <div style="display:flex;flex-direction:column;gap:24px;flex:1.3">
+      <div class="card r" style="padding:24px 28px"><p class="tag">Munkavédelem</p><p>Kábelek a padlón, nehéz állványok, a fejünk fölött lógó elemek. Homokzsák, biztosítókötél (safety), és csak az nyúl hozzá, akinek ez a dolga.</p></div>
+      <div class="card" style="padding:24px 28px"><p class="tag">Szerepek</p><p>Új munkakörök: virtuális produkciós szupervizor, virtuális látványtervezés (VAD), a fal irányítása. A látványtervezőnek itt is helye van.</p></div>
+      <div class="card k" style="padding:24px 28px"><p class="tag">Jogok és licencek</p><p>Kié a virtuális díszlet? Milyen feltételekkel használható egy letöltött modell vagy egy MI-vel készült háttér?</p></div>
+    </div>
+    <div class="img"><img src="img/kabelek.jpg" alt=""></div>
+  </div>
+  <p class="foot"></p>
+</section>
+
+<!-- 14 -->
+<section class="dark">
+  <div><p class="kick">Vizsga</p><h2>Mit mutassanak be?</h2></div>
+  <div class="row">
+    <div class="card"><p class="tag">1</p><h3>Tervezési folyamat</h3><p>Az ötlettől a háttérig.</p></div>
+    <div class="card"><p class="tag">2</p><h3>Verziók</h3><p>Ha volt ilyen: mi változott és miért.</p></div>
+    <div class="card"><p class="tag">3</p><h3>Dokumentáció</h3><p>Fotók és videók a forgatásról.</p></div>
+    <div class="card n"><p class="tag">4</p><h3>Végleges eredmény</h3><p>A leforgatott jelenet.</p></div>
+  </div>
+  <p class="muted">Ha készül werkfilm, az is jöhet.</p>
+  <p class="foot"></p>
+</section>
+
+<!-- 15 -->
+<section class="dark" style="justify-content:center;gap:40px">
+  <p class="big" style="width:1500px">Köszönjük!</p>
+  <p style="font-size:32px;color:var(--fog);width:1500px">Az ASTRA Stúdiónak, a film szak oktatóinak és operatőr hallgatóinak, Fricinek, valamint mindenkinek, aki a két forgatási napon segített.</p>
+  <p class="mono muted" style="font-size:20px;margin-top:40px">Források: Film and TV Charity – Looking Glass Survey 2024 · UCLA IoES – Virtual Production LCA (2023) · Filmakademie Baden-Württemberg – virtuális produkció és fenntarthatóság · Fotók: Pálfi Szabolcs</p>
+  <p class="foot"></p>
+</section>
+
+</div>
+
+<div id="bar"><button id="prev" aria-label="Előző dia">←</button><span id="num"></span><button id="next" aria-label="Következő dia">→</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
+S.forEach((s,j)=>{const f=s.querySelector('.foot');if(f)f.textContent='ICVFX workshop · '+String(j+1).padStart(2,'0')});
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.hidden=j!==i);document.getElementById('num').textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen();}});
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+let x0=null;addEventListener('touchstart',e=>{document.body.classList.add('touch');x0=e.touches[0].clientX});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)go(n)});
+fit();let h=1;try{h=parseInt(location.hash.slice(1))||1}catch(e){}go(h-1);
+</script>
+</body></html>
