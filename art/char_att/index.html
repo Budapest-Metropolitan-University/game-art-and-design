@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Pálfi Szabolcs / Claude">
+<title>Attribútumok I. – A szentek attribútumai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Public+Sans:wght@300;400;600&display=swap">
+<style>
+/* Sötét archívum: fekete alap, nagy képek, apró szürke feliratok a margón.
+   Egyetlen szín: az okker, csak az attribútumokon. */
+:root{--bg:#121110;--panel:#1d1a17;--line:#3a3530;--ink:#cfc8bd;--hi:#ece6dc;--mid:#8f887e;--attr:#c2a266}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0a0908;overflow:hidden;font-family:'Public Sans',Arial,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;padding:112px 128px 160px;display:flex;flex-direction:column;gap:40px;background:var(--bg);color:var(--ink)}
+#stage>section[hidden]{display:none!important}
+#stage h1,#stage h2,#stage h3,#stage p,#stage table{margin:0}
+#stage h1,#stage h2,#stage h3{font-family:'EB Garamond',Georgia,serif;font-weight:500;color:var(--hi)}
+#stage h1{font-size:120px;line-height:1}
+#stage h2{font-size:72px;line-height:1.06}
+#stage h3{font-size:34px;line-height:1.15}
+#stage p{font-size:28px;line-height:1.42}
+#stage a{color:inherit}
+.lead{font-size:34px!important;line-height:1.38!important}
+.kick{font-size:22px!important;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-bottom:-24px!important}
+.mid{color:var(--mid)}
+.attr{color:var(--attr)}
+.statement{font-family:'EB Garamond',Georgia,serif;font-size:76px!important;line-height:1.14!important;color:var(--hi);width:1500px}
+/* margófeliratok */
+.foot,.series{position:absolute;bottom:60px;font-size:22px!important;letter-spacing:2px;color:var(--mid);text-transform:uppercase}
+.foot{left:128px}.series{right:128px}
+.notes{display:none}
+/* műtárgy-tábla */
+.ph{position:relative;background:var(--panel);overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.who{font-size:22px!important;line-height:1.3!important;letter-spacing:2px;text-transform:uppercase;color:var(--hi)}
+.att{font-size:26px!important;line-height:1.3!important;color:var(--attr)}
+.note{font-size:24px!important;line-height:1.35!important;color:var(--mid)}
+.plates{display:grid;gap:40px}
+.plates.c4{grid-template-columns:repeat(4,1fr)}.plates.c3{grid-template-columns:repeat(3,1fr);gap:56px}
+.plate{display:flex;flex-direction:column;gap:12px;min-width:0}
+.plate .ph{height:440px;margin-bottom:8px}
+.tab{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--bg);padding:6px 28px 10px;font-size:22px!important;letter-spacing:3px;text-transform:uppercase;z-index:2}
+/* kétalakos tábla, nevek a margón */
+.stage2{display:grid;grid-template-columns:240px 1fr 240px;gap:32px;align-items:center;margin:0 -64px}
+.side{display:flex;flex-direction:column;gap:10px}.side.l{text-align:right}
+.pair{position:relative;display:flex;gap:32px;height:500px}.pair .ph{flex:1;height:100%}
+/* kártyák, táblázat */
+.cards{display:grid;gap:24px}.cards.c3{grid-template-columns:repeat(3,1fr);gap:40px}.cards.c5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--panel);padding:36px;display:flex;flex-direction:column;gap:14px}
+.card .n{font-family:'EB Garamond',Georgia,serif;font-size:64px!important;line-height:1!important;color:var(--mid)}
+.card p{font-size:25px!important}
+table.t{border-collapse:collapse;width:100%}
+table.t th{font-size:22px;letter-spacing:2px;text-transform:uppercase;color:var(--mid);text-align:left;font-weight:400;padding:0 20px 12px 0;border-bottom:1px solid var(--line)}
+table.t td{font-size:26px;line-height:1.3;padding:11px 20px 11px 0;border-bottom:1px solid #262220;vertical-align:top}
+table.t td:first-child{color:var(--hi)}
+table.t.sm td{font-size:24px;padding:8px 20px 8px 0}
+.split{display:grid;grid-template-columns:780px 1fr;gap:96px;align-items:center;flex:1}
+.col{display:flex;flex-direction:column;gap:28px}
+/* címlap: képek fent, dokumentumtábla lent */
+.cover{padding-bottom:96px!important}
+.label{display:grid;grid-template-columns:440px 380px 1fr 300px;gap:40px;border-top:1px solid var(--line);padding-top:32px}
+.label .cell{display:flex;flex-direction:column;gap:6px;padding-left:24px;border-left:1px solid var(--line)}
+.label h1{font-size:76px!important}
+/* kattintásra megjelenő elemek */
+.step{opacity:0;transition:opacity .4s}.step.on{opacity:1}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;color:#8f887e;font:14px 'Public Sans',sans-serif;opacity:.15;transition:opacity .2s}
+#bar:hover,body.touch #bar{opacity:1}
+#bar button{background:#1d1a17;color:#ece6dc;border:0;border-radius:4px;padding:8px 16px;font:inherit;cursor:pointer}
+@media print{html,body{overflow:visible;background:#121110}#stage{position:static;transform:none!important}#stage>section{position:relative;display:flex!important;page-break-after:always}.step{opacity:1}#bar{display:none}}
+</style></head><body>
+<div id="stage">
+
+<!-- 1 · címlap -->
+<section class="cover">
+  <div class="plates c3" style="flex:1">
+    <div class="ph" style="height:auto"><img src="https://images.metmuseum.org/CRDImages/rl/web-large/DP-14827-001.jpg" alt="Lippo Memmi: Szent Péter, tempera, fatábla, aranyalap, 1350-es évek"></div>
+    <div class="ph" style="height:auto"><img src="https://api.nga.gov/iiif/b4ee3d5d-4397-4e7e-b946-20a22c878230/full/!900,900/0/default.jpg" alt="Bartolomeo Bulgarini: Alexandriai Szent Katalin, tempera, fatábla, 1335–1340 körül"></div>
+    <div class="ph" style="height:auto"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DP-16118-001.jpg" alt="Szent György és a sárkány, festett, aranyozott hársfa szobor, 1460–1470 körül"></div>
+  </div>
+  <div class="label">
+    <h1>Attribútumok</h1>
+    <div class="cell"><p class="kick" style="margin-bottom:0!important">Karaktertervezés · I. rész</p><p>A szentek attribútumai</p></div>
+    <div class="cell"><p>Hogyan azonosítunk 1 másodperc alatt egy szereplőt, akit sosem láttunk?</p></div>
+    <div class="cell"><p>Pálfi Szabolcs</p><p class="mid">METU Média Design</p></div>
+  </div>
+  <aside class="notes">Ez az előadás első része. A középkori és reneszánsz művészet több száz éven át csiszolt választ adott arra, hogyan lehet egy szereplőt azonosítani, akinek az arcát senki sem látta: az attribútumot.</aside>
+</section>
+
+<!-- 2 · Ki kicsoda? -->
+<section>
+  <p class="kick">Bevezetés</p>
+  <h2>Ki kicsoda?</h2>
+  <div class="stage2">
+    <div class="side l"><p class="who">Bal oldali<br>szent</p><p class="att step">kulcsok</p><p class="who step">Szent Péter</p></div>
+    <div class="pair">
+      <div class="ph"><img src="https://images.metmuseum.org/CRDImages/rl/web-large/DP-14827-001.jpg" alt="Lippo Memmi: Szent Péter, tempera, fatábla, aranyalap, 1350-es évek"></div>
+      <div class="ph"><img src="https://images.metmuseum.org/CRDImages/ep/web-large/DP295031.jpg" alt="Lippo Memmi: Szent Pál, tempera, fatábla, aranyalap, 1330 körül"></div>
+      <p class="tab mid">Lippo Memmi</p>
+    </div>
+    <div class="side"><p class="who">Jobb oldali<br>szent</p><p class="att step">kard</p><p class="who step">Szent Pál</p></div>
+  </div>
+  <p class="lead">Ugyanaz a festő, hasonló szakállas arc, hasonló köpeny. Az arc nem azonosít. <span class="step" style="color:var(--hi)">A tárgy igen.</span></p>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Kérdezzük meg a hallgatókat, mielőtt kattintunk. Mindkét táblát Lippo Memmi festette. Péter a mennyek országának kulcsait tartja, Pál a kardot, amellyel a hagyomány szerint lefejezték.</aside>
+</section>
+
+<!-- 3 · meghatározás -->
+<section style="justify-content:center">
+  <p class="kick" style="margin-bottom:0!important">Meghatározás</p>
+  <p class="statement">Az attribútum az a tárgy, állat vagy jel, amelyről a szereplő név nélkül is felismerhető.</p>
+  <p class="lead mid">A latin <i>attribuere</i> jelentése: hozzárendelni. A jel a szereplőhöz tartozik, és csak hozzá.</p>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+</section>
+
+<!-- 4 · miért -->
+<section>
+  <p class="kick">Bevezetés</p>
+  <h2>Miért volt szükség rá?</h2>
+  <div class="cards c3">
+    <div class="card"><p class="n">I.</p><h3>Nincs hiteles arckép</h3><p>A legtöbb szentről nem maradt fenn képmás. A festők típusarcokat használtak, így az arc nem lehetett azonosító.</p></div>
+    <div class="card"><p class="n">II.</p><h3>Sok szereplő egy képen</h3><p>Egy oltárképen gyakran fél tucat szent áll egymás mellett, hasonló ruhában, hasonló testtartásban.</p></div>
+    <div class="card"><p class="n">III.</p><h3>Olvasás nélkül is</h3><p>A hívők nagy része nem tudott olvasni. A templom félhomályában a tárgy gyorsabban beszélt, mint egy felirat.</p></div>
+  </div>
+  <p class="note">Ugyanez a három feltétel ma is igaz egy csoportjelenetre, egy kis méretű játékfigurára vagy egy pillanatra felvillanó szereplőre.</p>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+</section>
+
+<!-- 5 · öt forrás -->
+<section>
+  <p class="kick">Rendszerezés</p>
+  <h2>Honnan jön az attribútum?</h2>
+  <div class="cards c5">
+    <div class="card"><p class="n">1</p><h3>A vértanúság eszköze</h3><p class="attr">kerék,<br>nyilak,<br>rostély,<br>kövek</p></div>
+    <div class="card"><p class="n">2</p><h3>Tisztség és hivatás</h3><p class="attr">kulcsok,<br>püspöki öltözet,<br>korona,<br>orgona</p></div>
+    <div class="card"><p class="n">3</p><h3>Jelenet a legendából</h3><p class="attr">sárkány,<br>torony,<br>gyermek a vállon,<br>rózsák</p></div>
+    <div class="card"><p class="n">4</p><h3>Testen viselt jel</h3><p class="attr">stigmák,<br>seb a combon</p></div>
+    <div class="card"><p class="n">5</p><h3>Kísérő állat</h3><p class="attr">oroszlán,<br>kutya,<br>disznó,<br>bárány</p></div>
+  </div>
+  <p class="note">Egy szentnek gyakran két-három jele is van. A biztos azonosítást a jelek együttese adja.</p>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Az attribútum mindig a szereplő történetéből fakad. Karaktertervezőként ez a legfontosabb: a jel nem díszítés, hanem a történet sűrítménye.</aside>
+</section>
+
+<!-- 6 · vértanúság -->
+<section>
+  <p class="kick">1 · A vértanúság eszköze</p>
+  <h2>Amivel megölték, az azonosítja</h2>
+  <div class="plates c4">
+    <div class="plate"><div class="ph"><img src="https://api.nga.gov/iiif/b4ee3d5d-4397-4e7e-b946-20a22c878230/full/!900,900/0/default.jpg" alt="Bartolomeo Bulgarini: Alexandriai Szent Katalin, tempera, fatábla, 1335–1340 körül"></div><p class="who">Alexandriai<br>Szent Katalin</p><p class="att">tüskés kerék,<br>korona</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/dp/web-large/DP815116.jpg" alt="Simone Cantarini: A nyilakkal átlőtt, fához kötözött Szent Sebestyén, rézkarc, 1639 körül"></div><p class="who">Szent<br>Sebestyén</p><p class="att">nyilak</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DT201056.jpg" alt="Don Simone Camaldolese: Szent Lőrinc egy C iniciáléban, kódexfestmény, 1380–1390 körül"></div><p class="who">Szent<br>Lőrinc</p><p class="att">rostély</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DP164992.jpg" alt="A brüsszeli iniciálék mestere: Szent István vértanú egy S iniciáléban, kódexfestmény, 1410–1420 körül"></div><p class="who">Szent István<br>vértanú</p><p class="att">kövek</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Kerék csak Katalinnak van, rostély csak Lőrincnek. István vértanút ne keverjük össze Szent István királlyal: a név azonos, a jel különbözteti meg őket. Sebestyén a nyilazást túlélte, ezért élő testtel ábrázolják.</aside>
+</section>
+
+<!-- 7 · szenvedés -->
+<section>
+  <p class="kick">1 · A vértanúság eszköze</p>
+  <h2>A kínzás eszközéből jelvény lesz</h2>
+  <div class="plates c3">
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/cl/web-large/DP148560.jpg" alt="Pacino di Bonaguida: Szent Bertalan vértanúsága, kódexlap, 1340 körül"></div><p class="who">Szent Bertalan</p><p class="att">nyúzókés,<br>saját lenyúzott bőre</p></div>
+    <div class="plate"><div class="ph"><img src="https://iiif.wellcomecollection.org/image/L0029036/full/800%2C/0/default.jpg" alt="Tommaso Minardi: Szent Ágota levágott melleivel egy tálon, tusrajz, 19. század"></div><p class="who">Szent Ágota</p><p class="att">levágott mellei<br>egy tálon</p></div>
+    <div class="plate"><div class="ph"><img src="https://api.nga.gov/iiif/5074f3fc-e181-4c76-9c36-247d7c0978fa/full/!900,900/0/default.jpg" alt="Francisco de Zurbarán: Szent Lúcia szemeivel egy tálon, olaj, vászon, 1625–1630 körül"></div><p class="who">Szent Lúcia</p><p class="att">szemei egy tálon</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">A szent nyugodtan tartja a saját szenvedésének eszközét. A jel elszakad a jelenettől: nem a kínzást mutatja, hanem a szereplőt nevezi meg.</aside>
+</section>
+
+<!-- 8 · tisztség -->
+<section>
+  <p class="kick">2 · Tisztség és hivatás</p>
+  <h2>Amit a szereplő betölt vagy csinál</h2>
+  <div class="plates c4">
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/rl/web-large/DP-14827-001.jpg" alt="Lippo Memmi: Szent Péter, tempera, fatábla, aranyalap, 1350-es évek"></div><p class="who">Szent Péter</p><p class="att">kulcsok</p><p class="note">a mennyek országának kulcsai</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/ep/web-large/DT273088.jpg" alt="Bicci di Lorenzo: Szent Miklós hozományt ad, tempera, arany, fatábla, 1433–1435"></div><p class="who">Szent Miklós</p><p class="att">püspöki öltözet,<br>három aranygolyó</p><p class="note">titokban bedobja az ablakon</p></div>
+    <div class="plate"><div class="ph"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Laszlo-ChroniconPictum.jpg?width=900" alt="Képes krónika, 93. oldal: Szent László, a lovagkirály, 1358 körül"></div><p class="who">Szent László</p><p class="att">korona,<br>páncél,<br>csatabárd</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/dp/web-large/DP853518.jpg" alt="Marcantonio Raimondi: Szent Cecília orgonával, négy szent között, rézmetszet, 1515–1516 körül"></div><p class="who">Szent Cecília</p><p class="att">orgona</p><p class="note">a zene védőszentje</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">A Miklós melletti három aranygolyó már átvezet a legendákhoz: titokban három aranyrögöt dobott be egy szegény ember házába, hogy három lánya férjhez mehessen.</aside>
+</section>
+
+<!-- 9 · legenda -->
+<section>
+  <p class="kick">3 · Jelenet a legendából</p>
+  <h2>Ami a szereplővel megtörtént</h2>
+  <div class="plates c4">
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DP-16118-001.jpg" alt="Szent György és a sárkány, festett, aranyozott hársfa szobor, 1460–1470 körül"></div><p class="who">Szent György</p><p class="att">sárkány</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/cl/web-large/DP366903.jpg" alt="Szent Kristóf viszi a gyermek Krisztust, hársfa szobor, 1510–1520"></div><p class="who">Szent Kristóf</p><p class="att">gyermek Jézus<br>a vállán</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/dp/web-large/DP813706.jpg" alt="Wolfgang: Árpád-házi Szent Erzsébet, kézzel színezett fametszet, 1470 körül"></div><p class="who">Árpád-házi<br>Szent Erzsébet</p><p class="att">rózsák,<br>korona</p></div>
+    <div class="plate"><div class="ph"><img src="https://api.nga.gov/iiif/4d3cccf0-ae12-46ba-83a0-11c941cf520e/full/!900,900/0/default.jpg" alt="Szent Borbála, portugál festmény, 1475–1500 körül: koronás nő, kezében könyvön álló kis torony"></div><p class="who">Szent Borbála</p><p class="att">torony</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">A sárkány a harcot, a rózsák a csodát, a torony a fogságot sűríti egyetlen tárgyba. Kristóf átvitte a gyermek Krisztust a folyón; Erzsébet kötényében a kenyér rózsává változott; Borbálát az apja toronyba záratta.</aside>
+</section>
+
+<!-- 10 · test és állat -->
+<section>
+  <p class="kick">4–5 · Testen viselt jel és kísérő állat</p>
+  <h2>Ami a testén látszik, és aki mellette van</h2>
+  <div class="plates c4">
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/rl/web-large/DP366050.jpg" alt="Sano di Pietro: Szent Ferenc, tempera, fatábla, aranyalap, 1447 körül"></div><p class="who">Assisi<br>Szent Ferenc</p><p class="att">stigmák</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/cl/web-large/DP291235.jpg" alt="Szent Rókus, festett, aranyozott tölgyfa szobor, 16. század eleje"></div><p class="who">Szent Rókus</p><p class="att">seb a combon,<br>kutya</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/ep/web-large/DP214439.jpg" alt="Cima da Conegliano: Három szent – Rókus, Remete Antal és Lúcia, 1513 körül"></div><p class="who">Remete<br>Szent Antal</p><p class="att">disznó,<br>T alakú bot</p><p class="note">középen; balra Rókus, jobbra Lúcia</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/dp/web-large/DP820349.jpg" alt="Albrecht Dürer: Szent Jeromos dolgozószobájában, rézmetszet, 1514"></div><p class="who">Szent Jeromos</p><p class="att">oroszlán</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">A testen viselt jel nem levehető, a szereplő része. A kísérő állat külön szereplő, amely mégis a főalakot nevezi meg. Cima képén Rókus a combján lévő sebre mutat, Antal lábánál ott a kis fekete disznó. Dürer metszetén Jeromos oroszlánja az előtérben alszik.</aside>
+</section>
+
+<!-- 11 · beszélő attribútum -->
+<section>
+  <div class="split">
+    <div class="plate"><div class="ph" style="height:760px"><img src="https://images.metmuseum.org/CRDImages/es/web-large/DP221974.jpg" alt="Diego de Tiedra: Szent Ágnes, festett, aranyozott alabástrom szobor, 16. század közepe"></div></div>
+    <div class="col">
+      <p class="kick" style="margin-bottom:0!important">Különleges eset</p>
+      <h2>A beszélő attribútum</h2>
+      <p class="lead">Ágnes neve a latin <i>agnus</i>, <span class="attr">„bárány”</span> szóra emlékeztet. Itt a jel a névből fakad, nem a történetből.</p>
+      <p class="lead">Kristóf neve görögül „Krisztus-hordozót” jelent, és pontosan ezt látjuk: <span class="attr">a vállán viszi</span>.</p>
+      <p class="lead" style="color:var(--hi)">A név és a kép egymást erősítik.</p>
+    </div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Ágnes neve valójában a görög „tiszta” szóból ered, de a latin „agnus” hasonlósága miatt lett a jele a bárány, amely egyben a tisztaság jelképe is.</aside>
+</section>
+
+<!-- 12 · sárkány -->
+<section>
+  <p class="kick">Hogyan működik?</p>
+  <h2>Ugyanaz a jel, két szereplő</h2>
+  <div class="stage2">
+    <div class="side l"><p class="who">Szent<br>György</p><p class="att">sárkány,<br>fegyverrel<br>legyőzi</p></div>
+    <div class="pair">
+      <div class="ph"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DP-16118-001.jpg" alt="Szent György és a sárkány, festett, aranyozott hársfa szobor, 1460–1470 körül"></div>
+      <div class="ph"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DP144443.jpg" alt="Antiochiai Szent Margit, alabástrom szobor aranyozás nyomaival, 1475 körül"></div>
+      <p class="tab attr">Sárkány</p>
+    </div>
+    <div class="side"><p class="who">Antiochiai<br>Szent Margit</p><p class="att">sárkány,<br>kereszttel<br>fölötte áll</p></div>
+  </div>
+  <p class="lead step">Ha a jel nem egyedi, a többi elem dönt: nem, öltözet, testtartás, és az, <b style="color:var(--hi);font-weight:600">ahogyan a szereplő a jelhez viszonyul</b>.</p>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">György harcol a sárkánnyal, Margit nyugodtan áll fölötte a kereszttel: a legenda szerint a sárkány elnyelte, és a kereszt erejével szabadult ki belőle.</aside>
+</section>
+
+<!-- 13 · rétegek -->
+<section>
+  <p class="kick">Hogyan működik?</p>
+  <h2>Két réteg: a rang és az egyéni jel</h2>
+  <table class="t">
+    <tr><th style="width:34%">Szereplő</th><th style="width:38%">Általános jel: kicsoda?</th><th>Egyéni jel: melyikük?</th></tr>
+    <tr><td>Alexandriai Szent Katalin</td><td>korona — királylány</td><td class="attr">tüskés kerék</td></tr>
+    <tr><td>Szent Lőrinc</td><td>diakónusi ruha</td><td class="attr">rostély</td></tr>
+    <tr><td>Szent István vértanú</td><td>diakónusi ruha</td><td class="attr">kövek</td></tr>
+    <tr><td>Szent Miklós</td><td>püspöki öltözet</td><td class="attr">három aranygolyó</td></tr>
+    <tr><td>Szent György</td><td>páncél — lovag</td><td class="attr">sárkány</td></tr>
+    <tr><td>Szent László</td><td>korona és páncél — lovagkirály</td><td class="attr">csatabárd</td></tr>
+    <tr><td>Assisi Szent Ferenc</td><td>szerzetesi csuha</td><td class="attr">stigmák</td></tr>
+  </table>
+  <p class="note">Az öltözet a típust mondja meg, a tárgy a személyt.</p>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Mai megfelelője: a játékokban az osztály vagy a csapat színe az első réteg, a személyes kellék a második.</aside>
+</section>
+
+<!-- 14 · anyag -->
+<section>
+  <p class="kick">Hogyan működik?</p>
+  <h2>A jel túléli az anyagot és a stílust</h2>
+  <div class="plates c4">
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/ep/web-large/DP295031.jpg" alt="Lippo Memmi: Szent Pál, tempera, fatábla, aranyalap, 1330 körül"></div><p class="who">Festmény</p><p class="att">Pál · kard</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DP144443.jpg" alt="Antiochiai Szent Margit, alabástrom szobor aranyozás nyomaival, 1475 körül"></div><p class="who">Szobor</p><p class="att">Margit · sárkány</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/dp/web-large/DP815116.jpg" alt="Simone Cantarini: A nyilakkal átlőtt Szent Sebestyén, rézkarc, 1639 körül"></div><p class="who">Rézkarc</p><p class="att">Sebestyén · nyilak</p></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DT201056.jpg" alt="Don Simone Camaldolese: Szent Lőrinc egy C iniciáléban, kódexfestmény, 1380–1390 körül"></div><p class="who">Kódexfestmény</p><p class="att">Lőrinc · rostély</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Szín nélkül, kőben, néhány centiméteres iniciáléban is működik a jel. Ugyanez a próba a mai szereplőknél: azonosítható-e fekete-fehérben, kicsiben, sziluettben, más rajzoló kezében is?</aside>
+</section>
+
+<!-- 15 · gyakorlat -->
+<section style="justify-content:center">
+  <p class="kick" style="margin-bottom:0!important">Gyakorlat</p>
+  <p class="statement">Most ti jöttök: ki ez?</p>
+  <p class="lead mid">Négy szent, akiket még nem láttatok. Csak a jeleik alapján.</p>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+</section>
+
+<!-- 16 · Ki ez? -->
+<section>
+  <p class="kick">Gyakorlat</p>
+  <h2>Ki ez?</h2>
+  <div class="plates c4">
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/ep/web-large/DP-20335-001.jpg" alt="El Greco: Szent András, olaj, vászon, 1610 körül"></div><div class="step"><p class="who">Szent András</p><p class="att">X alakú kereszt</p></div></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/md/web-large/DP-39950-001.jpg" alt="Mária Magdolna, mészkő szobor festésnyomokkal, 1500–1525 körül"></div><div class="step"><p class="who">Mária Magdolna</p><p class="att">kenetes edény,<br>hosszú haj</p></div></div>
+    <div class="plate"><div class="ph"><img src="https://api.nga.gov/iiif/86098116-ac10-4aca-bb24-d51a576ac15c/full/!900,900/0/default.jpg" alt="Piero della Francescának tulajdonítva: Szent Apollónia, tempera, nyárfa tábla, 1455–1460 körül"></div><div class="step"><p class="who">Szent Apollónia</p><p class="att">fogó,<br>benne egy fog</p></div></div>
+    <div class="plate"><div class="ph"><img src="https://images.metmuseum.org/CRDImages/cl/web-large/DP360463.jpg" alt="Gil de Siloe: Idősebb Szent Jakab, festett, aranyozott alabástrom, 1489–1493 körül"></div><div class="step"><p class="who">Idősebb<br>Szent Jakab</p><p class="att">fésűkagyló,<br>zarándokbot</p></div></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Egyenként kattintva jönnek a megoldások. András: X alakú keresztre feszítették. Mária Magdolna: a kenettel Jézus lábát kente meg, illetve a sírhoz vitte. Apollónia: kitörték a fogait. Jakab: a compostelai zarándoklat jelei; a kalapján lévő fésűkagyló a legismertebb jele.</aside>
+</section>
+
+<!-- 17 · tanulság -->
+<section>
+  <p class="kick">Tanulság</p>
+  <h2>Mit visz haza a karaktertervező?</h2>
+  <div class="cards c5">
+    <div class="card"><p class="n">1</p><h3>Egy jel, egy szereplő</h3><p class="mid">A jó attribútum csak egyetlen szereplőhöz tartozik.</p></div>
+    <div class="card"><p class="n">2</p><h3>A történetből fakad</h3><p class="mid">Nem díszítés: a szereplő múltját vagy szerepét sűríti.</p></div>
+    <div class="card"><p class="n">3</p><h3>Sziluettben is olvasható</h3><p class="mid">Kicsiben, távolról, szín nélkül is azonosítható forma.</p></div>
+    <div class="card"><p class="n">4</p><h3>Rétegekben épül</h3><p class="mid">Az öltözet a típust, a kellék a személyt mondja meg.</p></div>
+    <div class="card"><p class="n">5</p><h3>Következetes</h3><p class="mid">Minden képen ugyanaz, így a néző megtanulja.</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+</section>
+
+<!-- 18 · feladat -->
+<section>
+  <p class="kick">Feladat</p>
+  <h2>Egyetlen tárgy, egyetlen szereplő</h2>
+  <div class="cards c3">
+    <div class="card"><p class="n">1</p><h3>Legenda</h3><p>Írj háromsoros legendát egy kitalált szereplőről: mi történt vele, mit csinál, mi tette ismertté.</p></div>
+    <div class="card"><p class="n">2</p><h3>Attribútum</h3><p>Vezess le belőle egyetlen tárgyat, állatot vagy jelet az öt forrás valamelyikéből.</p></div>
+    <div class="card"><p class="n">3</p><h3>Próba</h3><p>Rajzold meg sziluettben, kicsiben. Azonosítja-e a csoport a jelet a legenda ismerete nélkül is?</p></div>
+  </div>
+  <p class="note">Leadandó: egy A4-es lap a legendával, a sziluettel és a kidolgozott figurával.</p>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+</section>
+
+<!-- 19 · következő -->
+<section>
+  <p class="kick">A következő részben</p>
+  <h2>A szentektől a mai szereplőkig</h2>
+  <div class="cards c3">
+    <div class="card"><p class="n">II.</p><h3>Képregény és animáció</h3><p>Kellék, jelmez és sziluett: hogyan örökölték a mai hősök a szentek jelrendszerét.</p></div>
+    <div class="card"><p class="n">III.</p><h3>Játékok</h3><p>Osztály, csapatszín, fegyver: a rang és az egyéni jel rétegei a játékos szereplőknél.</p></div>
+    <div class="card"><p class="n">IV.</p><h3>Kabalák és márkaszereplők</h3><p>Amikor az attribútum maga a szereplő: egyetlen formára sűrített személyiség.</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+</section>
+
+<!-- 20 · függelék 1 -->
+<section style="gap:24px">
+  <h2>Függelék: a 26 szent (1/2)</h2>
+  <table class="t sm">
+    <tr><th style="width:38%">Szent</th><th style="width:37%">Attribútum</th><th>Forrás</th></tr>
+    <tr><td>Szent Péter</td><td class="attr">kulcsok</td><td>tisztség</td></tr>
+    <tr><td>Szent Pál</td><td class="attr">kard, könyv</td><td>vértanúság</td></tr>
+    <tr><td>Szent András</td><td class="attr">X alakú kereszt</td><td>vértanúság</td></tr>
+    <tr><td>Alexandriai Szent Katalin</td><td class="attr">tüskés kerék, kard, korona</td><td>vértanúság</td></tr>
+    <tr><td>Szent Borbála</td><td class="attr">torony</td><td>legenda</td></tr>
+    <tr><td>Szent Lúcia</td><td class="attr">szemek egy tálon</td><td>vértanúság</td></tr>
+    <tr><td>Szent Ágnes</td><td class="attr">bárány</td><td>beszélő név</td></tr>
+    <tr><td>Szent Sebestyén</td><td class="attr">nyilak</td><td>vértanúság</td></tr>
+    <tr><td>Szent Lőrinc</td><td class="attr">rostély</td><td>vértanúság</td></tr>
+    <tr><td>Szent György</td><td class="attr">sárkány, páncél</td><td>legenda</td></tr>
+    <tr><td>Antiochiai Szent Margit</td><td class="attr">sárkány, kereszt</td><td>legenda</td></tr>
+    <tr><td>Szent Jeromos</td><td class="attr">oroszlán, bíborosi kalap</td><td>kísérő állat</td></tr>
+    <tr><td>Assisi Szent Ferenc</td><td class="attr">stigmák</td><td>testen viselt jel</td></tr>
+  </table>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+</section>
+
+<!-- 21 · függelék 2 -->
+<section style="gap:24px">
+  <h2>Függelék: a 26 szent (2/2)</h2>
+  <table class="t sm">
+    <tr><th style="width:38%">Szent</th><th style="width:37%">Attribútum</th><th>Forrás</th></tr>
+    <tr><td>Árpád-házi Szent Erzsébet</td><td class="attr">rózsák, korona</td><td>legenda</td></tr>
+    <tr><td>Szent László</td><td class="attr">csatabárd, korona</td><td>tisztség</td></tr>
+    <tr><td>Szent Ágota</td><td class="attr">levágott mellek egy tálon</td><td>vértanúság</td></tr>
+    <tr><td>Szent Apollónia</td><td class="attr">fog a fogóban</td><td>vértanúság</td></tr>
+    <tr><td>Szent Bertalan</td><td class="attr">nyúzókés, saját bőre</td><td>vértanúság</td></tr>
+    <tr><td>Szent István vértanú</td><td class="attr">kövek</td><td>vértanúság</td></tr>
+    <tr><td>Idősebb Szent Jakab</td><td class="attr">fésűkagyló, zarándokbot</td><td>zarándoklat</td></tr>
+    <tr><td>Mária Magdolna</td><td class="attr">kenetes edény, hosszú haj</td><td>legenda</td></tr>
+    <tr><td>Szent Miklós</td><td class="attr">három aranygolyó, püspöki öltözet</td><td>legenda, tisztség</td></tr>
+    <tr><td>Remete Szent Antal</td><td class="attr">disznó, T alakú bot</td><td>kísérő állat</td></tr>
+    <tr><td>Szent Rókus</td><td class="attr">seb a combon, kutya</td><td>test, kísérő állat</td></tr>
+    <tr><td>Szent Kristóf</td><td class="attr">gyermek Jézus a vállán</td><td>legenda, beszélő név</td></tr>
+    <tr><td>Szent Cecília</td><td class="attr">orgona</td><td>hivatás</td></tr>
+  </table>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+</section>
+
+<!-- 22 · képek forrásai -->
+<section style="gap:28px">
+  <h2>Képek forrásai</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:72px">
+    <div class="col" style="gap:4px">
+      <p class="kick" style="margin-bottom:8px!important">Metropolitan Museum of Art, New York</p>
+      <p class="note">Lippo Memmi: Szent Péter · Szent Pál</p>
+      <p class="note">El Greco: Szent András</p>
+      <p class="note">Diego de Tiedra: Szent Ágnes</p>
+      <p class="note">Simone Cantarini: Szent Sebestyén</p>
+      <p class="note">Don Simone Camaldolese: Szent Lőrinc</p>
+      <p class="note">Szent György és a sárkány (dél-német)</p>
+      <p class="note">Antiochiai Szent Margit (francia)</p>
+      <p class="note">Sano di Pietro: Szent Ferenc</p>
+      <p class="note">Pacino di Bonaguida: Szent Bertalan vértanúsága</p>
+      <p class="note">A brüsszeli iniciálék mestere: Szent István</p>
+      <p class="note">Mária Magdolna (francia) · Szent Rókus (francia)</p>
+      <p class="note">Marcantonio Raimondi: Szent Cecília</p>
+      <p class="note">Cima da Conegliano: Rókus, Remete Antal és Lúcia</p>
+      <p class="note">Albrecht Dürer: Szent Jeromos dolgozószobájában</p>
+      <p class="note">Szent Kristóf (alsó-bajor) · Gil de Siloe: Szent Jakab</p>
+      <p class="note">Bicci di Lorenzo: Szent Miklós hozományt ad</p>
+      <p class="note">Wolfgang: Árpád-házi Szent Erzsébet</p>
+    </div>
+    <div class="col" style="gap:4px">
+      <p class="kick" style="margin-bottom:8px!important">National Gallery of Art, Washington</p>
+      <p class="note">Bartolomeo Bulgarini: Alexandriai Szent Katalin</p>
+      <p class="note">Francisco de Zurbarán: Szent Lúcia</p>
+      <p class="note">Piero della Francescának tulajdonítva: Szent Apollónia</p>
+      <p class="note">Portugál mester: Szent Borbála</p>
+      <p class="kick" style="margin:32px 0 8px!important">Wellcome Collection, London</p>
+      <p class="note">Tommaso Minardi: Szent Ágota</p>
+      <p class="kick" style="margin:32px 0 8px!important">Wikimedia Commons</p>
+      <p class="note">Képes krónika, 93. oldal: Szent László</p>
+      <p class="note" style="margin-top:32px">Minden kép a gyűjtemények nyílt hozzáférésű, közkincs állományából való; a képek a gyűjtemények szerveréről töltődnek be.</p>
+    </div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+</section>
+
+</div>
+<div id="bar"><button id="prev" aria-label="Előző dia">←</button><span id="num"></span><button id="next" aria-label="Következő dia">→</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0,k=0;
+S.forEach((s,j)=>{const f=s.querySelector('.foot');if(f)f.textContent=String(j+1).padStart(2,'0')});
+function fit(){const z=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${(innerWidth-1920*z)/2}px,${(innerHeight-1080*z)/2}px) scale(${z})`;}
+function steps(){return [...S[i].querySelectorAll('.step')]}
+function go(n,end){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.hidden=j!==i);const st=steps();k=end?st.length:0;st.forEach((e,j)=>e.classList.toggle('on',j<k));document.getElementById('num').textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+function next(){const st=steps();if(k<st.length){st[k].classList.add('on');k++}else go(i+1)}
+function prev(){const st=steps();if(k>0){k--;st[k].classList.remove('on')}else if(i>0)go(i-1,true)}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen();}});
+document.getElementById('prev').onclick=prev;document.getElementById('next').onclick=next;
+let x0=null;addEventListener('touchstart',e=>{document.body.classList.add('touch');x0=e.touches[0].clientX});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)(dx<0?next:prev)();x0=null});
+addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)go(n)});
+fit();let h=1;try{h=parseInt(location.hash.slice(1))||1}catch(e){}go(h-1);
+</script>
+</body></html>
