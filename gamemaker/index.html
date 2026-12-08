@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GameMaker gyorstalpaló</title>
+<title>GameMaker gyorstalpaló v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap">
 <style>
@@ -43,6 +43,7 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
 #stage .act.mov{border-left-color:#ffc93c}
 #stage .act.if{border-left-color:#ff7a3d}
 #stage .act.room{border-left-color:#e85d75}
+#stage .tight .act{padding:5px 16px;font-size:22px}#stage .tight .blk{gap:4px}
 #stage .in1{margin-left:44px}
 #stage .in2{margin-left:88px}
 #stage .legend{display:flex;gap:28px;font-size:22px;color:#5c5870}
@@ -142,14 +143,13 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
   <h2>Az object eseményekből él</h2>
   <table>
     <tr><th style="width:18%">Esemény</th><th style="width:40%">Mikor fut le?</th><th>Az Autóstopban</th></tr>
-    <tr><td class="mono blue">Create</td><td>egyszer, amikor a példány megszületik</td><td>kezdőértékek: nincs tábla, nincs gitár</td></tr>
-    <tr><td class="mono blue">Step</td><td>minden lépésben, másodpercenként 60-szor</td><td>az autó eltűnik, ha kiért a képből</td></tr>
-    <tr><td class="mono blue">Key Down</td><td>amíg nyomva tartod a gombot</td><td>séta balra és jobbra</td></tr>
-    <tr><td class="mono blue">Key Pressed</td><td>egyszer, a lenyomás pillanatában</td><td>hüvelykujj fel</td></tr>
-    <tr><td class="mono blue">Collision</td><td>amikor két példány összeér</td><td>tárgy felvétele, autó a stoppos mellett</td></tr>
-    <tr><td class="mono blue">Alarm 0–11</td><td>amikor egy visszaszámlálás lejár</td><td>új autó érkezik</td></tr>
-    <tr><td class="mono blue">Draw</td><td>amikor a példány kirajzolódik</td><td>a párbeszéd szövege</td></tr>
+    <tr><td class="mono blue">Create</td><td>egyszer, amikor a példány megszületik</td><td>a sofőr kérdései, a hangulat nulláról indul</td></tr>
+    <tr><td class="mono blue">Step</td><td>minden lépésben, másodpercenként 60-szor</td><td>az autó megáll a stoppos előtt; kiértékeli a választ</td></tr>
+    <tr><td class="mono blue">Key Pressed</td><td>egyszer, a gomb lenyomásának pillanatában</td><td>az 1-es vagy a 2-es válasz</td></tr>
+    <tr><td class="mono blue">Alarm 0–11</td><td>amikor egy visszaszámlálás lejár</td><td>jön a következő autó</td></tr>
+    <tr><td class="mono blue">Draw</td><td>amikor a példány kirajzolódik</td><td>a kérdés és a két válasz szövege</td></tr>
   </table>
+  <p class="muted" style="font-size:26px;width:1500px">A <b>Key Down</b> (amíg nyomva tartod) és a <b>Collision</b> (ha két példány összeér) a mozgásos játékokhoz kell. Ebben a mintajátékban nincs rájuk szükség.</p>
   <p class="foot">GameMaker gyorstalpaló · 05</p>
 </section>
 
@@ -159,15 +159,16 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
   <div class="row" style="gap:96px;align-items:flex-start">
     <div style="flex:1;display:flex;flex-direction:column;gap:28px">
       <p>Az eseménybe a <b>Toolbox</b> panelből húzod be az akciókat. Felülről lefelé futnak le.</p>
-      <p>Az <b>If</b> blokk alá behúzott akciók csak akkor futnak, ha a feltétel igaz.</p>
-      <p><b>Relative</b>: a mostani értékhez ad hozzá, nem felülírja. Négy pixellel jobbra, nem a négyes pixelre.</p>
-      <p><b>Applies To</b>: kire vonatkozik. <i>Self</i> – saját magára, <i>Other</i> – arra, akivel összeért.</p>
+      <p>Az <b>If</b> blokk alá behúzott akciók csak akkor futnak, ha a feltétel igaz. Az <b>Else</b> alá kerül, ami különben történik.</p>
+      <p><b>Relative</b>: a mostani értékhez ad hozzá, nem felülírja. A hangulat eggyel nő, nem lesz egy.</p>
     </div>
     <div style="width:720px;display:flex;flex-direction:column;gap:28px">
       <div class="blk">
-        <div class="ev">obj_stoppos · <span>Key Down – Right</span></div>
-        <div class="act mov"><b>Jump To Point</b> &nbsp;<code>x: 4 · y: 0 · ☑ Relative</code></div>
-        <div class="act ins"><b>Set Instance Scale</b> &nbsp;<code>x: 1 · y: 1</code></div>
+        <div class="ev">példa · <span>egy jó válasz</span></div>
+        <div class="act if"><b>If Variable</b> &nbsp;<code>valasz == 1</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>hangulat = 1 · ☑ Relative</code></div>
+        <div class="act if"><b>Else</b></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>hangulat = -1 · ☑ Relative</code></div>
       </div>
       <div class="legend"><span><i style="background:#5ab4e6"></i>változó</span><span><i style="background:#4caf6e"></i>példány</span><span><i style="background:#ffc93c"></i>mozgás</span><span><i style="background:#ff7a3d"></i>feltétel</span><span><i style="background:#e85d75"></i>room</span></div>
       <p class="muted" style="font-size:24px">A színek ezen a diasoron csak eligazítanak – a GameMakerben az akciók csoportja (Common, Instances, Movement…) mutatja ugyanezt.</p>
@@ -221,111 +222,93 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
   <div style="width:1000px;display:flex;flex-direction:column;gap:40px">
     <p class="mono" style="font-size:30px;color:#5ab4e6">Mintajáték lépésről lépésre</p>
     <h2 style="font-size:120px;font-weight:700;line-height:1;color:#f3efe3">Autóstop 2</h2>
-    <p style="font-size:40px;line-height:1.3;color:#f3efe3">Most te állsz az út szélén. Mit viszel magaddal – és ki áll meg érted?</p>
-    <p style="color:#b9b4cc">A Bitsy-változatban a sofőr döntött. Itt a stoppos dolgozik azon, hogy felvegyék.</p>
+    <p style="font-size:40px;line-height:1.3;color:#f3efe3">Most te állsz az út szélén. Kinek a kocsijába ülsz be – és mit mondasz neki?</p>
+    <p style="color:#b9b4cc">A Bitsy-változatban a sofőr döntött, kit vesz fel. Itt a stoppos dönt: a sofőr jelleméből olvas.</p>
   </div>
   <p class="foot">GameMaker gyorstalpaló · 08</p>
 </section>
 
 <!-- 09 -->
 <section id="stop-terv" style="gap:48px">
-  <h2>A terv: egy megálló, két tárgy, két sofőr</h2>
+  <h2>Egyetlen mechanika: a párbeszéd</h2>
   <div class="row" style="gap:24px;align-items:center">
-    <div class="card" style="flex:1.3;border-top:12px solid #4caf6e;padding:32px"><p class="mono blue" style="font-size:24px">rm_utszel</p><h3>Az útszél</h3><p style="font-size:26px">Sétálsz, felveszed a tárgyakat, és a jó pillanatban feltartod a hüvelykujjad.</p></div>
+    <div class="card" style="flex:1.2;border-top:12px solid #4caf6e;padding:32px"><p class="mono blue" style="font-size:24px">rm_utszel</p><h3>Megáll egy autó</h3><p style="font-size:26px">Látod a sofőrt és az autóját. <b>[1]</b> beszállsz, <b>[2]</b> megvárod a következőt.</p></div>
     <p style="font-size:56px;color:#b8481a">→</p>
-    <div class="card" style="flex:1.1;border-top:12px solid #5ab4e6;padding:32px"><p class="mono blue" style="font-size:24px">rm_autoban</p><h3>Az autóban</h3><p style="font-size:26px">A sofőr mond valamit. Két válaszod van.</p></div>
+    <div class="card" style="flex:1.2;border-top:12px solid #5ab4e6;padding:32px"><p class="mono blue" style="font-size:24px">rm_autoban</p><h3>Három kérdés</h3><p style="font-size:26px">Mindegyikre két válasz. Ami illik a sofőr jelleméhez, attól nő a hangulat.</p></div>
     <p style="font-size:56px;color:#b8481a">→</p>
     <div style="flex:1.1;display:flex;flex-direction:column;gap:16px">
-      <div class="card" style="border-top:12px solid #ffc93c;padding:24px 32px"><p class="mono blue" style="font-size:24px">rm_lakodalom</p><p style="font-size:26px"><b>kitérő</b>: lakodalom egy faluban</p></div>
-      <div class="card" style="border-top:12px solid #e85d75;padding:24px 32px"><p class="mono blue" style="font-size:24px">rm_fesztival</p><p style="font-size:26px"><b>cél</b>: megérkeztél</p></div>
+      <div class="card" style="border-top:12px solid #e85d75;padding:24px 32px"><p class="mono blue" style="font-size:24px">rm_fesztival</p><p style="font-size:26px"><b>jó hangulat</b>: elvisz a célig</p></div>
+      <div class="card" style="border-top:12px solid #ffc93c;padding:24px 32px"><p class="mono blue" style="font-size:24px">kitérő room</p><p style="font-size:26px"><b>rossz hangulat</b>: kitesz valahol, aztán újra az útszélen állsz</p></div>
     </div>
   </div>
   <div class="row">
-    <div class="card" style="flex:1"><h3>A kamionos</h3><p>Csak annak áll meg, akinél <b>tábla</b> van: szereti tudni, hová megy az utas.</p></div>
-    <div class="card" style="flex:1"><h3>A zenész néni</h3><p>Csak annak áll meg, akinél <b>gitár</b> van: kell neki egy második szólam.</p></div>
-    <div class="card" style="flex:1;border:2px dashed #ddd6c4;background:transparent"><h3>Nincs vesztés</h3><p>A rossz döntés csak hosszabb út. Mindig jön egy újabb autó.</p></div>
+    <div class="card" style="flex:1"><h3>Egy változó</h3><p>A <b>hangulat</b>: jó válasz +1, rossz válasz −1. Ennyi a teljes rendszer.</p></div>
+    <div class="card" style="flex:1"><h3>Nincs vesztés</h3><p>A rossz hangulat csak kerülőút. Mindig jön egy újabb autó.</p></div>
+    <div class="card" style="flex:1;border-top:12px solid #ff7a3d"><h3>A lényeg</h3><p>Nem a szöveg dönt, hanem az, hogy <b>kinek</b> mondod.</p></div>
   </div>
   <p class="foot">GameMaker gyorstalpaló · 09</p>
 </section>
 
 <!-- 10 -->
-<section id="stop-szerepek" style="gap:40px">
-  <h2>Ki kicsoda a GameMakerben?</h2>
-  <table>
-    <tr><th style="width:18%">Szereplő</th><th style="width:20%">Object</th><th style="width:30%">Sprite-ok</th><th>Események</th></tr>
-    <tr><td>Stoppos</td><td class="mono blue">obj_stoppos</td><td class="mono" style="font-size:22px">spr_stoppos<br>spr_stoppos_huvelyk</td><td>Create, Key Down, Key Pressed, Collision, Alarm 0</td></tr>
-    <tr><td>Kartontábla</td><td class="mono blue">obj_karton</td><td class="mono" style="font-size:22px">spr_karton</td><td>– (csak felveszik)</td></tr>
-    <tr><td>Gitár</td><td class="mono blue">obj_gitar</td><td class="mono" style="font-size:22px">spr_gitar</td><td>– (csak felveszik)</td></tr>
-    <tr><td>Autó</td><td class="mono blue">obj_auto</td><td class="mono" style="font-size:22px">spr_auto_kamion<br>spr_auto_zenesz</td><td>Create, Step, Collision, Alarm 0</td></tr>
-    <tr><td>Forgalom</td><td class="mono blue">obj_forgalom</td><td class="muted">nincs – láthatatlan</td><td>Create, Alarm 0</td></tr>
-    <tr><td>Beszélgetés</td><td class="mono blue">obj_beszelgetes</td><td class="muted">nincs</td><td>Create, Draw, Key Pressed</td></tr>
-  </table>
-  <p style="font-size:26px" class="muted">Az <b>obj_forgalom</b> csak autókat küld. Egyetlen példánya áll a room sarkában, a játékos sosem látja.</p>
+<section id="jellem" style="gap:48px">
+  <h2>A sofőr jelleme: kevés tulajdonság, látható jelek</h2>
+  <div class="row" style="gap:64px;align-items:flex-start">
+    <div style="width:860px;display:flex;flex-direction:column;gap:12px">
+      <p class="mono muted" style="font-size:22px">KÖZÖS KÉSZLET · NÉGY ELLENTÉTPÁR</p>
+      <table>
+        <tr><td style="width:50%"><b>siet</b></td><td><b>ráér</b></td></tr>
+        <tr><td><b>hallgatag</b></td><td><b>beszédes</b></td></tr>
+        <tr><td><b>rendmániás</b></td><td><b>rendetlen</b></td></tr>
+        <tr><td><b>babonás</b></td><td><b>józan</b></td></tr>
+      </table>
+      <p style="font-size:26px" class="muted">Minden sofőr <b>kettőt</b> kap a négy párból.</p>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:28px">
+      <p class="big">A tulajdonság nem szám a képernyőn, hanem amit a rajzon látsz.</p>
+      <p>Pár sofőr után a játékos megtanulja olvasni a jeleket. Ez a tanulás maga a játék.</p>
+      <p class="tip rust">Ha minden sofőrnek egyedi szabálya van, abból találgatás lesz, nem olvasás.</p>
+    </div>
+  </div>
   <p class="foot">GameMaker gyorstalpaló · 10</p>
 </section>
 
 <!-- 11 -->
-<section id="stop-seta" style="gap:48px">
-  <h2>1. A stoppos sétál</h2>
-  <div class="row" style="gap:48px;align-items:flex-start">
-    <div style="flex:1;display:flex;flex-direction:column;gap:24px">
-      <div class="blk">
-        <div class="ev">obj_stoppos · <span>Create</span></div>
-        <div class="act var"><b>Assign Variable</b> &nbsp;<code>tabla = false</code></div>
-        <div class="act var"><b>Assign Variable</b> &nbsp;<code>gitar = false</code></div>
-        <div class="act var"><b>Assign Variable</b> &nbsp;<code>huvelyk = false</code></div>
-      </div>
-      <div class="blk">
-        <div class="ev">obj_stoppos · <span>Key Down – Left</span></div>
-        <div class="act mov"><b>Jump To Point</b> &nbsp;<code>x: -4 · y: 0 · ☑ Relative</code></div>
-        <div class="act ins"><b>Set Instance Scale</b> &nbsp;<code>x: -1 · y: 1</code></div>
-      </div>
-      <div class="blk">
-        <div class="ev">obj_stoppos · <span>Key Down – Right</span></div>
-        <div class="act mov"><b>Jump To Point</b> &nbsp;<code>x: 4 · y: 0 · ☑ Relative</code></div>
-        <div class="act ins"><b>Set Instance Scale</b> &nbsp;<code>x: 1 · y: 1</code></div>
-      </div>
+<section id="jelek" style="gap:44px">
+  <h2>Mit lát a játékos, mielőtt beszáll?</h2>
+  <div class="row" style="gap:32px">
+    <div class="card" style="flex:1;border-top:12px solid #5ab4e6">
+      <p class="mono muted" style="font-size:22px">A KAMIONOS</p>
+      <p>karóra a kormányon, és folyton ránéz<br>energiaital a pohártartóban<br>nem köszön, csak biccent</p>
+      <p class="tip blue">→ <b>siet</b> és <b>hallgatag</b></p>
     </div>
-    <div style="width:620px;display:flex;flex-direction:column;gap:28px">
-      <p>A <b>Create</b>-ben minden változó kezdőértéket kap. Amit itt kihagysz, arra később hibaüzenet jön.</p>
-      <p>4 pixel lépésenként = 240 pixel másodpercenként.</p>
-      <p>A <b>-1</b>-es méret tükrözi a figurát. Ehhez a sprite origója legyen középen: <i>Middle Centre</i>.</p>
-      <p class="tip blue">Ékezet nélkül: <b>huvelyk</b>, nem hüvelyk. A kis- és nagybetű is számít.</p>
+    <div class="card" style="flex:1;border-top:12px solid #e85d75">
+      <p class="mono muted" style="font-size:22px">A ZENÉSZ NÉNI</p>
+      <p>hangszertokok a tetőcsomagtartón<br>lehúzott ablak, szól a harmonika<br>már messziről integet</p>
+      <p class="tip rust">→ <b>ráér</b> és <b>beszédes</b></p>
     </div>
   </div>
+  <p style="width:1500px">Ugyanaz az elv, mint a szentek attribútumainál: a tárgy és a testtartás elárulja, ki ez. Itt a jelből döntés lesz.</p>
   <p class="foot">GameMaker gyorstalpaló · 11</p>
 </section>
 
 <!-- 12 -->
-<section id="stop-targyak" style="gap:48px">
-  <h2>2. Tárgyak: tábla és gitár</h2>
-  <div class="row" style="gap:48px;align-items:flex-start">
-    <div style="flex:1;display:flex;flex-direction:column;gap:24px">
-      <div class="blk">
-        <div class="ev">obj_stoppos · <span>Collision – obj_karton</span></div>
-        <div class="act var"><b>Assign Variable</b> &nbsp;<code>tabla = true</code></div>
-        <div class="act ins"><b>Destroy Instance</b> &nbsp;<code>Applies To: Other</code></div>
-      </div>
-      <div class="blk">
-        <div class="ev">obj_stoppos · <span>Collision – obj_gitar</span></div>
-        <div class="act var"><b>Assign Variable</b> &nbsp;<code>gitar = true</code></div>
-        <div class="act ins"><b>Destroy Instance</b> &nbsp;<code>Applies To: Other</code></div>
-      </div>
-      <p>Az ütközés a stoppos objectjében van, ezért az <b>Other</b> a tárgy: az tűnik el a földről, nem a stoppos.</p>
-    </div>
-    <div class="card" style="width:680px;border-top:12px solid #ff7a3d">
-      <h3 class="rust">Minden állapot külön rajz</h3>
-      <p>A játékos nem látja, hogy <span class="mono blue" style="font-size:26px">tabla = true</span>. Csak azt látja, hogy a stoppos kezében ott a karton.</p>
-      <p>Számold ki: semmi, tábla, gitár, mindkettő – és mindegyik hüvelykujjal vagy anélkül. Ez már <b>8 rajz</b>.</p>
-      <p class="tip rust">Ezért tervezz kevés állapottal. A mintajáték az egyszerűség kedvéért csak kettőt rajzol: álló és hüvelykujjas stoppost.</p>
-    </div>
-  </div>
+<section id="stop-szerepek" style="gap:40px">
+  <h2>Ki kicsoda a GameMakerben?</h2>
+  <table>
+    <tr><th style="width:18%">Szereplő</th><th style="width:22%">Object</th><th style="width:32%">Sprite-ok</th><th>Események</th></tr>
+    <tr><td>Forgalom</td><td class="mono blue">obj_forgalom</td><td class="muted">nincs – láthatatlan</td><td>Create, Alarm 0</td></tr>
+    <tr><td>Autó az útszélen</td><td class="mono blue">obj_auto</td><td class="mono" style="font-size:22px">spr_auto_kamion<br>spr_auto_zenesz</td><td>Create, Step, Key Pressed, Draw</td></tr>
+    <tr><td>Beszélgetés</td><td class="mono blue">obj_beszelgetes</td><td class="mono" style="font-size:22px">spr_sofor_kamionos<br>spr_sofor_zenesz <span class="muted">(3-3 képkocka)</span></td><td>Create, Step, Key Pressed, Draw</td></tr>
+    <tr><td>Stoppos</td><td class="mono blue">obj_stoppos</td><td class="mono" style="font-size:22px">spr_stoppos</td><td>– (csak áll és néz)</td></tr>
+    <tr><td>Vissza az útra</td><td class="mono blue">obj_vissza</td><td class="muted">nincs</td><td>Key Pressed – 1 › Go To Room rm_utszel</td></tr>
+  </table>
+  <p style="font-size:26px" class="muted"><b>Roomok:</b> <span class="mono">rm_utszel</span>, <span class="mono">rm_autoban</span>, <span class="mono">rm_fesztival</span>, és sofőrönként egy kitérő: <span class="mono">rm_parkolo</span>, <span class="mono">rm_lakodalom</span>.</p>
   <p class="foot">GameMaker gyorstalpaló · 12</p>
 </section>
 
 <!-- 13 -->
 <section id="stop-forgalom" style="gap:48px">
-  <h2>3. Jönnek az autók: időzítő és véletlen</h2>
+  <h2>1. Jön egy autó: időzítő és véletlen</h2>
   <div class="row" style="gap:48px;align-items:flex-start">
     <div style="flex:1;display:flex;flex-direction:column;gap:24px">
       <div class="blk">
@@ -334,171 +317,210 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
       </div>
       <div class="blk">
         <div class="ev">obj_forgalom · <span>Alarm 0</span></div>
-        <div class="act ins"><b>Create Instance</b> &nbsp;<code>obj_auto · x: -300 · y: 600 · "Instances"</code></div>
-        <div class="act ins"><b>Set Alarm Countdown</b> &nbsp;<code>alarm: 0 · choose(120, 180, 300)</code></div>
+        <div class="act if"><b>If Instance Exists</b> &nbsp;<code>obj_auto · ☑ Not</code></div>
+        <div class="act ins in1"><b>Create Instance</b> &nbsp;<code>obj_auto · x: -300 · y: 600 · "Instances"</code></div>
+        <div class="act ins"><b>Set Alarm Countdown</b> &nbsp;<code>alarm: 0 · choose(60, 120, 180)</code></div>
       </div>
     </div>
     <div style="width:640px;display:flex;flex-direction:column;gap:28px">
       <p>Az időzítő (<b>alarm</b>) lépéseket számol vissza. A <b>60</b> egy másodperc.</p>
-      <p>Amikor lejár, lefut az <b>Alarm 0</b> esemény: jön egy autó, és az időzítő újraindul.</p>
-      <p>A <b>choose</b> a felsoroltak közül választ egyet véletlenszerűen. Így az autók hol sűrűbben, hol ritkábban jönnek.</p>
-      <p class="tip blue">Az autó a képen kívül, balra születik (<b>x: -300</b>), és onnan gördül be.</p>
+      <p>Csak akkor jön új autó, ha nincs már egy az úton. A <b>Not</b> pipa megfordítja a feltételt.</p>
+      <p>A <b>choose</b> a felsoroltak közül választ egyet véletlenszerűen: hol hamarabb, hol később jön a következő.</p>
     </div>
   </div>
   <p class="foot">GameMaker gyorstalpaló · 13</p>
 </section>
 
 <!-- 14 -->
-<section id="stop-auto" style="gap:48px">
-  <h2>Az autó: ki ül benne?</h2>
-  <div class="row" style="gap:48px;align-items:flex-start">
-    <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<section id="stop-auto" style="gap:36px">
+  <h2>2. Az autó megáll: beszállsz?</h2>
+  <div class="row" style="gap:40px;align-items:flex-start">
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px">
       <div class="blk">
         <div class="ev">obj_auto · <span>Create</span></div>
         <div class="act mov"><b>Set Speed</b> &nbsp;<code>6</code></div>
-        <div class="act var"><b>Assign Variable</b> &nbsp;<code>megallt = false</code></div>
+        <div class="act var"><b>Assign Variable</b> &nbsp;<code>allapot = "jon"</code></div>
         <div class="act var"><b>Assign Variable</b> &nbsp;<code>sofor = choose("kamionos", "zenesz")</code></div>
         <div class="act if"><b>If Variable</b> &nbsp;<code>sofor == "zenesz"</code></div>
         <div class="act ins in1"><b>Set Sprite</b> &nbsp;<code>spr_auto_zenesz</code></div>
       </div>
       <div class="blk">
         <div class="ev">obj_auto · <span>Step</span></div>
+        <div class="act if"><b>If Expression</b> &nbsp;<code>allapot == "jon" &amp;&amp; x &gt;= 900</code></div>
+        <div class="act mov in1"><b>Set Speed</b> &nbsp;<code>0</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>allapot = "all"</code></div>
         <div class="act if"><b>If Variable</b> &nbsp;<code>x &gt; room_width + 300</code></div>
-        <div class="act ins in1"><b>Destroy Instance</b> &nbsp;<code>Applies To: Self</code></div>
+        <div class="act ins in1"><b>Destroy Instance</b></div>
       </div>
     </div>
-    <div style="width:620px;display:flex;flex-direction:column;gap:28px">
-      <p>Minden autó maga sorsolja ki a sofőrjét, és ahhoz választ rajzot. Az object sprite-ja a kamion; a zenészé csak felülírja.</p>
-      <p>A sebesség iránya alapból jobbra mutat, ezért elég a <b>Set Speed</b>.</p>
-      <p>Ha kiért a képből, megszűnik. Különben a végtelenségig gurulnának a semmibe, és lassulna a játék.</p>
+    <div style="width:700px;display:flex;flex-direction:column;gap:18px">
+      <div class="blk">
+        <div class="ev">obj_auto · <span>Key Pressed – 1</span></div>
+        <div class="act if"><b>If Variable</b> &nbsp;<code>allapot == "all"</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>global.sofor = sofor</code></div>
+        <div class="act room in1"><b>Go To Room</b> &nbsp;<code>rm_autoban</code></div>
+      </div>
+      <div class="blk">
+        <div class="ev">obj_auto · <span>Key Pressed – 2</span></div>
+        <div class="act if"><b>If Variable</b> &nbsp;<code>allapot == "all"</code></div>
+        <div class="act mov in1"><b>Set Speed</b> &nbsp;<code>6</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>allapot = "megy"</code></div>
+      </div>
+      <p style="font-size:26px">Az <b>allapot</b> három értéke: <i>jon</i>, <i>all</i>, <i>megy</i>. Gombot csak álló autónál ér nyomni.</p>
+      <p style="font-size:26px">A <b>global.</b> előtag miatt a sofőr neve a room-váltás után is megmarad.</p>
     </div>
   </div>
   <p class="foot">GameMaker gyorstalpaló · 14</p>
 </section>
 
 <!-- 15 -->
-<section id="stop-huvelyk" style="gap:48px">
-  <h2>4. Hüvelykujj a jó pillanatban</h2>
-  <div class="row" style="gap:48px;align-items:flex-start">
-    <div style="flex:1;display:flex;flex-direction:column;gap:24px">
-      <div class="blk">
-        <div class="ev">obj_stoppos · <span>Key Pressed – Space</span></div>
-        <div class="act var"><b>Assign Variable</b> &nbsp;<code>huvelyk = true</code></div>
-        <div class="act ins"><b>Set Sprite</b> &nbsp;<code>spr_stoppos_huvelyk</code></div>
-        <div class="act ins"><b>Set Alarm Countdown</b> &nbsp;<code>alarm: 0 · 20</code></div>
-      </div>
-      <div class="blk">
-        <div class="ev">obj_stoppos · <span>Alarm 0</span></div>
-        <div class="act var"><b>Assign Variable</b> &nbsp;<code>huvelyk = false</code></div>
-        <div class="act ins"><b>Set Sprite</b> &nbsp;<code>spr_stoppos</code></div>
-      </div>
-    </div>
-    <div style="width:640px;display:flex;flex-direction:column;gap:28px">
-      <p>A hüvelykujj csak <b>20 lépésig</b>, egyharmad másodpercig van fent. Ennyi időd van eltalálni az autót.</p>
-      <p>Ez a nehézség csavarja: <b>30</b> lépés kényelmes, <b>10</b> már ügyességi próba.</p>
-      <p class="tip blue">Minden objectnek saját 12 időzítője van. A stoppos Alarm 0-ja független a forgalométól.</p>
-    </div>
-  </div>
+<section id="forgatokonyv" style="gap:36px">
+  <h2>3. Előbb a jellem, aztán a kérdés</h2>
+  <p style="width:1600px">A jó választ nem a szöveg dönti el, hanem a sofőr két tulajdonsága. Ezért a kérdéseket a jellemből kiindulva írd meg.</p>
+  <table>
+    <tr><th style="width:27%">Kamionos kérdez</th><th style="width:24%">[1]</th><th style="width:24%">[2]</th><th>Jó · miért</th></tr>
+    <tr><td>„Hova?”</td><td>„Fesztivál. Köszönöm.”</td><td>„Hú, az hosszú történet, képzelje…”</td><td><b>1</b> · hallgatag</td></tr>
+    <tr><td>„Tankolok. Hozzak valamit?”</td><td>„Egy kávét, egy pogácsát, és ha van…”</td><td>„Nem kell, menjünk.”</td><td><b>2</b> · siet</td></tr>
+    <tr><td>„Zavar, ha nem beszélgetünk?”</td><td>„Dehogy.”</td><td>„Kicsit, szeretek beszélgetni!”</td><td><b>1</b> · hallgatag</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:27%">Zenész néni kérdez</th><th style="width:24%">[1]</th><th style="width:24%">[2]</th><th>Jó · miért</th></tr>
+    <tr><td>„Hova, hova, kedveském?”</td><td>„Fesztiválra.”</td><td>„Fesztiválra! És maga hová viszi ezt a sok hangszert?”</td><td><b>2</b> · beszédes</td></tr>
+    <tr><td>„Megállunk egy lángosra?”</td><td>„Naná!”</td><td>„Inkább sietnék.”</td><td><b>1</b> · ráér</td></tr>
+    <tr><td>„Tudod a második szólamot?”</td><td>„Nem, de megtanítana?”</td><td>„Nem tudok énekelni.”</td><td><b>1</b> · beszédes</td></tr>
+  </table>
   <p class="foot">GameMaker gyorstalpaló · 15</p>
 </section>
 
 <!-- 16 -->
-<section id="stop-feltetel" style="gap:44px">
-  <h2>5. Ki áll meg? Feltétel</h2>
+<section id="stop-adatok" style="gap:40px">
+  <h2>4. A forgatókönyv a Create eseménybe kerül</h2>
   <div class="row" style="gap:48px;align-items:flex-start">
-    <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px">
       <div class="blk">
-        <div class="ev">obj_auto · <span>Collision – obj_stoppos</span></div>
-        <div class="act if"><b>If Expression</b> &nbsp;<code>!megallt &amp;&amp; other.huvelyk</code></div>
-        <div class="act if in1"><b>If Expression</b> &nbsp;<code>(sofor == "kamionos" &amp;&amp; other.tabla)<br>|| (sofor == "zenesz" &amp;&amp; other.gitar)</code></div>
-        <div class="act mov in2"><b>Set Speed</b> &nbsp;<code>0</code></div>
-        <div class="act var in2"><b>Assign Variable</b> &nbsp;<code>megallt = true</code></div>
-        <div class="act var in2"><b>Assign Variable</b> &nbsp;<code>global.sofor = sofor</code></div>
-        <div class="act ins in2"><b>Set Alarm Countdown</b> &nbsp;<code>alarm: 0 · 60</code></div>
-      </div>
-      <div class="blk">
-        <div class="ev">obj_auto · <span>Alarm 0</span></div>
-        <div class="act room"><b>Go To Room</b> &nbsp;<code>rm_autoban</code></div>
+        <div class="ev">obj_beszelgetes · <span>Create</span></div>
+        <div class="act var"><b>Assign Variable</b> &nbsp;<code>kerdes = 0 · hangulat = 0 · valasz = 0</code></div>
+        <div class="act if"><b>If Variable</b> &nbsp;<code>global.sofor == "kamionos"</code></div>
+        <div class="act ins in1"><b>Set Sprite</b> &nbsp;<code>spr_sofor_kamionos</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>kerdesek = ["Hova?", "Tankolok…", "Zavar, ha…"]</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>valasz1 = ["Fesztivál…", "Egy kávét…", "Dehogy."]</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>valasz2 = ["Hú, az hosszú…", "Nem kell…", "Kicsit…"]</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>jo = [1, 2, 1]</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>kitero = rm_parkolo</code></div>
+        <div class="act if"><b>Else</b> <span class="muted" style="font-size:22px">– ugyanez a zenész néni szövegeivel, jo = [2, 1, 1], kitero = rm_lakodalom</span></div>
+        <div class="act var"><b>Assign Variable</b> &nbsp;<code>image_speed = 0 · image_index = 1</code></div>
       </div>
     </div>
-    <div style="width:600px;display:flex;flex-direction:column;gap:24px">
-      <p><b>other</b>: akivel az autó összeért – a stoppos. Az ő változóit nézzük.</p>
-      <p><b>&amp;&amp;</b> = és, <b>||</b> = vagy, <b>!</b> = nem.</p>
-      <p>A <b>megallt</b> nélkül az ütközés minden lépésben újraindítaná az időzítőt, és az autó sosem indulna tovább.</p>
-      <p>A <b>global.</b> előtag miatt a sofőr neve a room-váltás után is megmarad.</p>
+    <div style="width:560px;display:flex;flex-direction:column;gap:26px">
+      <p>A szögletes zárójel egy <b>tömb</b>: egy sorba rendezett lista. A <span class="mono blue" style="font-size:26px">kerdesek[0]</span> az első kérdés, a <span class="mono blue" style="font-size:26px">jo[0]</span> a jó válasz rá.</p>
+      <p>Új sofőrhöz nem kell új object: csak egy újabb ág ide, a saját szövegeivel.</p>
+      <p class="tip blue">A számolás 0-tól indul: három kérdés = 0, 1, 2.</p>
     </div>
   </div>
   <p class="foot">GameMaker gyorstalpaló · 16</p>
 </section>
 
 <!-- 17 -->
-<section id="stop-autoban" style="gap:40px">
-  <h2>6. Az autóban: két válasz</h2>
-  <div class="row" style="gap:48px;align-items:flex-start">
-    <div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<section id="stop-valasz" class="tight" style="gap:32px">
+  <h2>5. Válasz, hangulat, vége</h2>
+  <div class="row" style="gap:40px;align-items:flex-start">
+    <div style="width:520px;display:flex;flex-direction:column;gap:18px">
       <div class="blk">
-        <div class="ev">obj_beszelgetes · <span>Create</span></div>
-        <div class="act if"><b>If Variable</b> &nbsp;<code>global.sofor == "kamionos"</code></div>
-        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>szoveg = "…"</code></div>
-        <div class="act if"><b>Else</b></div>
-        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>szoveg = "…"</code></div>
+        <div class="ev">obj_beszelgetes · <span>Key Pressed – 1</span></div>
+        <div class="act var"><b>Assign Variable</b> &nbsp;<code>valasz = 1</code></div>
       </div>
       <div class="blk">
-        <div class="ev">obj_beszelgetes · <span>Draw</span></div>
-        <div class="act ins"><b>Draw Value</b> &nbsp;<code>x: 160 · y: 640 · value: szoveg</code></div>
+        <div class="ev">obj_beszelgetes · <span>Key Pressed – 2</span></div>
+        <div class="act var"><b>Assign Variable</b> &nbsp;<code>valasz = 2</code></div>
       </div>
-      <div class="row" style="gap:20px">
-        <div class="blk" style="flex:1"><div class="ev"><span>Key Pressed – 1</span></div><div class="act room"><b>Go To Room</b> <code>rm_lakodalom</code></div></div>
-        <div class="blk" style="flex:1"><div class="ev"><span>Key Pressed – 2</span></div><div class="act room"><b>Go To Room</b> <code>rm_fesztival</code></div></div>
-      </div>
+      <p style="font-size:26px">A gomb csak megjegyzi, mit választottál. A kiértékelés egy helyen, a Step-ben történik – így nem kell kétszer megírni.</p>
     </div>
-    <div style="width:640px;display:flex;flex-direction:column;gap:20px">
-      <div class="card" style="padding:28px 32px;border-left:12px solid #5ab4e6"><p class="mono muted" style="font-size:22px">KAMIONOS</p><p style="font-size:26px">„Siófokig viszlek. De előtte beugrunk az unokahúgom lakodalmába, jó?”</p><p style="font-size:24px" class="blue">[1] Naná, imádom a lakodalmat!<br>[2] Köszönöm, inkább sietnék.</p></div>
-      <div class="card" style="padding:28px 32px;border-left:12px solid #e85d75"><p class="mono muted" style="font-size:22px">ZENÉSZ NÉNI</p><p style="font-size:26px">„Fesztiválra? Én is! Tudod a második szólamot?”</p><p style="font-size:24px" class="blue">[1] Majd útközben megtanulom…<br>[2] Persze, kezdje csak!</p></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:18px">
+      <div class="blk">
+        <div class="ev">obj_beszelgetes · <span>Step</span></div>
+        <div class="act if"><b>If Expression</b> &nbsp;<code>valasz != 0</code></div>
+        <div class="act if in1"><b>If Expression</b> &nbsp;<code>valasz == jo[kerdes]</code></div>
+        <div class="act var in2"><b>Assign Variable</b> &nbsp;<code>hangulat = 1 · ☑ Relative</code></div>
+        <div class="act if in1"><b>Else</b></div>
+        <div class="act var in2"><b>Assign Variable</b> &nbsp;<code>hangulat = -1 · ☑ Relative</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>image_index = sign(hangulat) + 1</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>kerdes = 1 · ☑ Relative</code></div>
+        <div class="act var in1"><b>Assign Variable</b> &nbsp;<code>valasz = 0</code></div>
+        <div class="act if in1"><b>If Variable</b> &nbsp;<code>kerdes == 3</code></div>
+        <div class="act if in2"><b>If Variable</b> &nbsp;<code>hangulat &gt; 0</code></div>
+        <div class="act room in2" style="margin-left:132px"><b>Go To Room</b> &nbsp;<code>rm_fesztival</code></div>
+        <div class="act if in2"><b>Else</b></div>
+        <div class="act room in2" style="margin-left:132px"><b>Go To Room</b> &nbsp;<code>kitero</code></div>
+      </div>
     </div>
   </div>
   <p class="foot">GameMaker gyorstalpaló · 17</p>
 </section>
 
 <!-- 18 -->
-<section id="retegek" style="gap:44px">
-  <h2>Rétegek: itt születik a hangulat</h2>
+<section id="arc" style="gap:44px">
+  <h2>A hangulat az arcon látszik, nem számként</h2>
   <div class="row" style="gap:64px;align-items:flex-start">
-    <div style="width:820px;display:flex;flex-direction:column;gap:8px">
-      <p class="mono muted" style="font-size:22px">ROOM EDITOR · RÉTEGEK (a felső kerül előre)</p>
-      <div class="act" style="border-left-color:#4caf6e"><b>Előtér</b> <span class="muted">– Asset</span>: fűcsomók, virágok, egy útjelző tábla</div>
-      <div class="act" style="border-left-color:#ff7a3d"><b>Instances</b>: stoppos, autók, tárgyak</div>
-      <div class="act" style="border-left-color:#4a4f5c"><b>Útszél</b> <span class="muted">– Tiles vagy Asset</span>: aszfalt, padka, korlát</div>
-      <div class="act" style="border-left-color:#7cc576"><b>Dombok</b> <span class="muted">– Background</span></div>
-      <div class="act" style="border-left-color:#f3efe3"><b>Felhők</b> <span class="muted">– Background, Horizontal Speed: 0.3</span></div>
-      <div class="act" style="border-left-color:#5ab4e6"><b>Ég</b> <span class="muted">– Background</span>: egyetlen színátmenetes kép</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:20px">
+      <div class="row" style="gap:20px">
+        <div class="card" style="flex:1;align-items:center;padding:28px"><p class="mono muted" style="font-size:22px">képkocka 0</p><h3>morcos</h3><p class="mono blue" style="font-size:24px">hangulat &lt; 0</p></div>
+        <div class="card" style="flex:1;align-items:center;padding:28px"><p class="mono muted" style="font-size:22px">képkocka 1</p><h3>semleges</h3><p class="mono blue" style="font-size:24px">hangulat = 0</p></div>
+        <div class="card" style="flex:1;align-items:center;padding:28px"><p class="mono muted" style="font-size:22px">képkocka 2</p><h3>vidám</h3><p class="mono blue" style="font-size:24px">hangulat &gt; 0</p></div>
+      </div>
+      <p>A <b>sign</b> −1-et, 0-t vagy 1-et ad vissza; ehhez adunk egyet, és máris a 0–1–2. képkockánál vagyunk. Az <b>image_speed = 0</b> megállítja a lejátszást, különben az arc pörögne.</p>
     </div>
-    <div style="flex:1;display:flex;flex-direction:column;gap:28px">
-      <p>A háttérréteg magától is úszhat: a <b>Horizontal Speed</b> lassan elviszi a felhőket – egyetlen blokk nélkül.</p>
-      <p><b>Vidám kinézet</b>: telített színek, nagy fej, kerek formák, erős körvonal. Minden sofőr karikatúra.</p>
-      <div style="display:flex;gap:0;height:72px;border-radius:6px;overflow:hidden"><div style="flex:1;background:#5ab4e6"></div><div style="flex:1;background:#ffd166"></div><div style="flex:1;background:#7cc576"></div><div style="flex:1;background:#ff7a3d"></div><div style="flex:1;background:#e85d75"></div><div style="flex:1;background:#4a4f5c"></div></div>
+    <div style="width:640px;display:flex;flex-direction:column;gap:18px">
+      <div class="blk">
+        <div class="ev">obj_beszelgetes · <span>Draw</span></div>
+        <div class="act ins"><b>Draw Self</b></div>
+        <div class="act if"><b>If Variable</b> &nbsp;<code>kerdes &lt; 3</code></div>
+        <div class="act ins in1"><b>Draw Value</b> &nbsp;<code>x: 160 · y: 700 · kerdesek[kerdes]</code></div>
+        <div class="act ins in1"><b>Draw Value</b> &nbsp;<code>x: 160 · y: 800 · "[1] " · valasz1[kerdes]</code></div>
+        <div class="act ins in1"><b>Draw Value</b> &nbsp;<code>x: 160 · y: 860 · "[2] " · valasz2[kerdes]</code></div>
+      </div>
+      <p class="tip rust" style="font-size:24px">Ha egy objectnek van Draw eseménye, a sprite-ját már nem rajzolja ki magától. Ezért kell a <b>Draw Self</b>. A <b>kerdes &lt; 3</b> pedig azért, hogy a harmadik válasz után ne keressen negyedik kérdést.</p>
     </div>
   </div>
   <p class="foot">GameMaker gyorstalpaló · 18</p>
 </section>
 
 <!-- 19 -->
+<section id="retegek" style="gap:44px">
+  <h2>Rétegek: az autó belseje mozog</h2>
+  <div class="row" style="gap:64px;align-items:flex-start">
+    <div style="width:820px;display:flex;flex-direction:column;gap:8px">
+      <p class="mono muted" style="font-size:22px">rm_autoban · RÉTEGEK (a felső kerül előre)</p>
+      <div class="act" style="border-left-color:#ff7a3d"><b>Instances</b>: a sofőr (obj_beszelgetes)</div>
+      <div class="act" style="border-left-color:#4a4f5c"><b>Utastér</b> <span class="muted">– Asset</span>: műszerfal, kormány, ülések, apróságok</div>
+      <div class="act" style="border-left-color:#4caf6e"><b>Közeli táj</b> <span class="muted">– Background, Horizontal Speed: -8</span>: fák, oszlopok</div>
+      <div class="act" style="border-left-color:#7cc576"><b>Távoli táj</b> <span class="muted">– Background, Horizontal Speed: -2</span>: dombok</div>
+      <div class="act" style="border-left-color:#5ab4e6"><b>Ég</b> <span class="muted">– Background</span>: egyetlen színátmenetes kép</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:28px">
+      <p>Az ablakon át elúszó táj egyetlen blokk nélkül megy: a háttérréteg <b>Horizontal Speed</b> értéke viszi. A közeli réteg gyorsabb, a távoli lassabb, és máris mélysége van.</p>
+      <p>Az <b>utastér apróságai</b> a sofőr jelei: itt van az energiaital, a karóra, a hangszertok. Ezek is a döntést segítik.</p>
+      <div style="display:flex;gap:0;height:64px;border-radius:6px;overflow:hidden"><div style="flex:1;background:#5ab4e6"></div><div style="flex:1;background:#ffd166"></div><div style="flex:1;background:#7cc576"></div><div style="flex:1;background:#ff7a3d"></div><div style="flex:1;background:#e85d75"></div><div style="flex:1;background:#4a4f5c"></div></div>
+    </div>
+  </div>
+  <p class="foot">GameMaker gyorstalpaló · 19</p>
+</section>
+
+<!-- 20 -->
 <section id="kod" style="gap:40px">
   <h2>Ugyanez kódban (GML Code)</h2>
   <div class="row" style="gap:48px;align-items:flex-start">
-<pre style="flex:1"><span class="c">// obj_stoppos · Key Pressed – Space</span>
-<span class="v">huvelyk</span> = <span class="k">true</span>;
-<span class="v">sprite_index</span> = spr_stoppos_huvelyk;
-<span class="v">alarm</span>[0] = 20;
+<pre style="flex:1"><span class="c">// obj_beszelgetes · Step</span>
+<span class="k">if</span> (<span class="v">valasz</span> != 0) {
+    <span class="k">if</span> (<span class="v">valasz</span> == <span class="v">jo</span>[<span class="v">kerdes</span>]) <span class="v">hangulat</span> += 1;
+    <span class="k">else</span> <span class="v">hangulat</span> -= 1;
 
-<span class="c">// obj_auto · Collision – obj_stoppos</span>
-<span class="k">if</span> (!<span class="v">megallt</span> &amp;&amp; other.<span class="v">huvelyk</span>) {
-    <span class="k">if</span> ((<span class="v">sofor</span> == <span class="s">"kamionos"</span> &amp;&amp; other.<span class="v">tabla</span>)
-     || (<span class="v">sofor</span> == <span class="s">"zenesz"</span> &amp;&amp; other.<span class="v">gitar</span>)) {
-        <span class="v">speed</span> = 0;
-        <span class="v">megallt</span> = <span class="k">true</span>;
-        global.<span class="v">sofor</span> = <span class="v">sofor</span>;
-        <span class="v">alarm</span>[0] = 60;
+    <span class="v">image_index</span> = sign(<span class="v">hangulat</span>) + 1;
+    <span class="v">kerdes</span> += 1;
+    <span class="v">valasz</span> = 0;
+
+    <span class="k">if</span> (<span class="v">kerdes</span> == 3) {
+        <span class="k">if</span> (<span class="v">hangulat</span> > 0) room_goto(rm_fesztival);
+        <span class="k">else</span> room_goto(<span class="v">kitero</span>);
     }
 }</pre>
     <div style="width:520px;display:flex;flex-direction:column;gap:28px">
@@ -507,58 +529,58 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
       <p class="muted" style="font-size:26px">Most nem kell. De ha egyszer egy tutorial kódot mutat, így ismered fel.</p>
     </div>
   </div>
-  <p class="foot">GameMaker gyorstalpaló · 19</p>
-</section>
-
-<!-- 20 -->
-<section id="stop-motor" class="dark" style="gap:64px">
-  <h2 style="font-size:80px;font-weight:600;line-height:1.15;color:#f3efe3;width:1500px">A motor tárolja a szabályokat.<br>Az artist teszi <span style="color:#ff7a3d">láthatóvá</span> őket.</h2>
-  <div class="row" style="gap:48px;width:1500px">
-    <div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#2a2740;padding:40px;border-radius:8px"><h3 style="color:#5ab4e6">A motor ezt látja</h3><p class="mono" style="font-size:26px;color:#f3efe3">tabla = true<br>huvelyk = true<br>sofor = "zenesz"</p></div>
-    <div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#2a2740;padding:40px;border-radius:8px"><h3 style="color:#ff7a3d">A játékos ezt látja</h3><p style="color:#f3efe3">kartont a stoppos kezében, a feltartott hüvelykujjat, hangszereket a zenész autójának tetején</p></div>
-  </div>
   <p class="foot">GameMaker gyorstalpaló · 20</p>
 </section>
 
 <!-- 21 -->
+<section id="stop-motor" class="dark" style="gap:64px">
+  <h2 style="font-size:80px;font-weight:600;line-height:1.15;color:#f3efe3;width:1500px">A motor tárolja a szabályokat.<br>Az artist teszi <span style="color:#ff7a3d">láthatóvá</span> őket.</h2>
+  <div class="row" style="gap:48px;width:1500px">
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#2a2740;padding:40px;border-radius:8px"><h3 style="color:#5ab4e6">A motor ezt látja</h3><p class="mono" style="font-size:26px;color:#f3efe3">jo = [1, 2, 1]<br>hangulat = 1</p></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#2a2740;padding:40px;border-radius:8px"><h3 style="color:#ff7a3d">A játékos ezt látja</h3><p style="color:#f3efe3">karórát a kormányon, energiaitalt a pohártartóban – és hogy a kamionos végre elmosolyodik</p></div>
+  </div>
+  <p class="foot">GameMaker gyorstalpaló · 21</p>
+</section>
+
+<!-- 22 -->
 <section id="hibak" style="gap:36px">
   <h2>Ha valami nem működik</h2>
   <table>
     <tr><th style="width:31%">Tünet</th><th style="width:33%">Ok</th><th>Megoldás</th></tr>
     <tr><td>A figura nem jelenik meg</td><td>nincs sprite-ja, vagy nincs a roomban</td><td>Object › Sprite; húzd a room Instances rétegére</td></tr>
+    <tr><td>Van szöveg, de eltűnt a sofőr</td><td>a Draw esemény átveszi a rajzolást</td><td>Draw Self a Draw esemény elejére</td></tr>
     <tr><td>„…not set before reading it”</td><td>a változót előbb olvasod, mint hogy értéket kapna</td><td>kezdőérték a Create eseményben</td></tr>
-    <tr><td>Az autó megáll, de nem történik semmi</td><td>az időzítő minden lépésben újraindul</td><td>megallt jelző, mint az 5. lépésben</td></tr>
-    <tr><td>Tárgyfelvételkor a stoppos tűnik el</td><td>Destroy Instance: Self</td><td>Applies To: Other</td></tr>
-    <tr><td>Fordulásnál ugrál a figura</td><td>az origó a bal felső sarokban van</td><td>Sprite › Origin: Middle Centre</td></tr>
-    <tr><td>Room-váltás után elvész az adat</td><td>sima változó volt</td><td>global. előtag</td></tr>
-    <tr><td>A háttér eltakarja a szereplőket</td><td>rossz rétegsorrend</td><td>húzd lejjebb a háttérréteget</td></tr>
+    <tr><td>Pörög a sofőr arca</td><td>a sprite képkockái lejátszódnak</td><td>image_speed = 0</td></tr>
+    <tr><td>Egy gombnyomásra több kérdés is lepörög</td><td>a valasz nem nullázódik</td><td>valasz = 0 a kiértékelés végén</td></tr>
+    <tr><td>A jó válasz rossznak számít</td><td>a jo tömb sorrendje elcsúszott a kérdésekhez képest</td><td>mindegyik tömb ugyanabban a sorrendben</td></tr>
+    <tr><td>Room-váltás után elvész a sofőr</td><td>sima változó volt</td><td>global. előtag</td></tr>
     <tr><td>Egy feltétel sosem teljesül</td><td>elírt név: a kis- és nagybetű számít</td><td>mindenhol ugyanaz a név, ékezet nélkül</td></tr>
   </table>
-  <p class="foot">GameMaker gyorstalpaló · 21</p>
-</section>
-
-<!-- 22 -->
-<section id="gyakorlat">
-  <h2>Gyakorlat: egy új sofőr</h2>
-  <div class="row" style="gap:96px">
-    <div style="flex:1;display:flex;flex-direction:column;gap:32px">
-      <p class="big">Bővítsd a mintajátékot egy harmadik tárggyal és egy harmadik sofőrrel, aki csak erre a tárgyra áll meg.</p>
-      <p>A sofőr rajza mutassa meg, mire vár: a játékos a rajzból jöjjön rá, mit vegyen fel.</p>
-      <p>A lényeg és erre törekedj: gyors prototípus.</p>
-    </div>
-    <div class="card" style="width:640px;gap:20px">
-      <h3>Kötelező elemek</h3>
-      <div class="chk"><div></div><p>saját stoppos-sprite, 2 állapottal</p></div>
-      <div class="chk"><div></div><p>1 új tárgy (object + sprite)</p></div>
-      <div class="chk"><div></div><p>1 új sofőr saját feltétellel</p></div>
-      <div class="chk"><div></div><p>1 párbeszéd két válasszal</p></div>
-      <div class="chk"><div></div><p>1 kitérő room</p></div>
-    </div>
-  </div>
   <p class="foot">GameMaker gyorstalpaló · 22</p>
 </section>
 
 <!-- 23 -->
+<section id="gyakorlat">
+  <h2>Gyakorlat: egy harmadik sofőr</h2>
+  <div class="row" style="gap:96px">
+    <div style="flex:1;display:flex;flex-direction:column;gap:32px">
+      <p class="big">Tervezz egy új sofőrt két olyan tulajdonsággal, amelyet a minta még nem használ: rendmániás vagy rendetlen, babonás vagy józan.</p>
+      <p>A rajz mutassa meg a jellemét, mielőtt egy szót is szólna. A játékos a jelekből jöjjön rá, mit érdemes válaszolni.</p>
+      <p>A lényeg és erre törekedj: előbb a jellem, aztán a szöveg.</p>
+    </div>
+    <div class="card" style="width:640px;gap:20px">
+      <h3>Kötelező elemek</h3>
+      <div class="chk"><div></div><p>2 tulajdonság a közös készletből</p></div>
+      <div class="chk"><div></div><p>3 látható jel: autón, utastérben, testtartásban</p></div>
+      <div class="chk"><div></div><p>arc 3 képkockával</p></div>
+      <div class="chk"><div></div><p>3 kérdés, 2-2 válasz, jo tömb</p></div>
+      <div class="chk"><div></div><p>1 saját kitérő room</p></div>
+    </div>
+  </div>
+  <p class="foot">GameMaker gyorstalpaló · 23</p>
+</section>
+
+<!-- 24 -->
 <section id="export">
   <h2>Exportálás és megosztás</h2>
   <div class="row">
@@ -568,10 +590,10 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
   </div>
   <p style="width:1500px"><b>Leadás:</b> File › Export Project – a teljes projekt egyetlen .yyz fájlban, ami máshol visszatölthető.</p>
   <p class="muted" style="font-size:26px;width:1500px">Iskolai munkához az ingyenes változat elég. 2027. január 1-jétől az új futtatókörnyezettel (GMRT) készült játékok eladásához sem kell licenc.</p>
-  <p class="foot">GameMaker gyorstalpaló · 23</p>
+  <p class="foot">GameMaker gyorstalpaló · 24</p>
 </section>
 
-<!-- 24 -->
+<!-- 25 -->
 <section id="forrasok" style="gap:48px">
   <h2>Segédlet a házi feladathoz</h2>
   <div class="row" style="align-items:stretch">
@@ -584,6 +606,10 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
         <p style="width:210px;font-size:28px;line-height:1.2" class="rust"><b>2 · Továbblépés</b></p>
         <div style="flex:1;display:flex;flex-direction:column;gap:6px"><p style="font-size:28px" class="blue"><b><a href="https://gamemaker.io/en/tutorials/heros-trail-dnd-1" target="_blank" rel="noopener">Hero's Trail – GML Visual</a></b></p><p style="font-size:26px">Kalandjáték kész sablonból, minden lépés blokkokkal, magyarázattal.</p></div>
       </div>
+      <div style="display:flex;gap:32px;align-items:center;background:#fbf8f0;padding:28px 36px;border:2px solid #ddd6c4;border-left:12px solid #e85d75;border-radius:8px">
+        <p style="width:210px;font-size:28px;line-height:1.2" class="rust"><b>3 · Jellem</b></p>
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px"><p style="font-size:28px" class="blue"><b><a href="../art/char_att/" target="_blank" rel="noopener">Attribútumok I.</a></b></p><p style="font-size:26px">Hogyan árulja el a tárgy és a test, ki a szereplő.</p></div>
+      </div>
       <div style="display:flex;gap:32px;align-items:center;padding:16px 36px;border:2px dashed #ddd6c4;border-radius:8px">
         <p style="width:210px;font-size:26px;line-height:1.2" class="muted"><b>Mindig kéznél</b></p>
         <p style="flex:1;font-size:26px"><b><a href="https://manual.gamemaker.io" target="_blank" rel="noopener">GameMaker Manual</a></b> – a hivatalos, kereshető kézikönyv · <b><a href="https://gamemaker.io/get" target="_blank" rel="noopener">letöltés</a></b></p>
@@ -595,7 +621,7 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
       <p style="font-size:26px">Bonte Avond, 2022. Oldalra gördülő kaland, kevés és egyszerű mechanika, nincs vesztés – csak gyorsabb vagy lassabb haladás.</p>
     </div>
   </div>
-  <p class="foot">GameMaker gyorstalpaló · 24</p>
+  <p class="foot">GameMaker gyorstalpaló · 25</p>
 </section>
 
 </div>
