@@ -87,26 +87,37 @@ function rmUtszel(){
 }
 /* ---------- RM_AUTOBAN ---------- */
 function rmAutoban(){
- R='rm_autoban';k=0;h=0;const c=D[S];const kam=S==='kamionos';
- let props=kam?`<rect x="420" y="372" width="26" height="46" rx="4" fill="#e85d75"/><rect x="420" y="382" width="26" height="9" fill="#f3efe3"/><rect x="520" y="380" width="120" height="40" rx="6" fill="#2a2740"/><circle cx="545" cy="400" r="8" fill="#ffd166"/><rect x="560" y="394" width="64" height="10" rx="3" fill="#5ab4e6"/>`
-  :`<g><rect x="430" y="360" width="16" height="40" fill="#4caf6e"/><circle cx="438" cy="352" r="14" fill="#e85d75"/><circle cx="426" cy="362" r="10" fill="#ffd166"/></g><g id="notes2" fill="#1d1b2e"><circle cx="540" cy="300" r="9"/><rect x="547" y="260" width="4" height="40"/><circle cx="600" cy="270" r="9"/><rect x="607" y="230" width="4" height="40"/></g>`;
+ R='rm_autoban';k=0;h=0;const kam=S==='kamionos';
+ const trim=kam?'#2f4a66':'#7a3b1e',dash=kam?'#1f3247':'#5a2a12',seat=kam?'#3a3f4c':'#a8552a';
+ const props=kam?`<rect x="700" y="372" width="26" height="46" rx="4" fill="#e85d75"/><rect x="700" y="382" width="26" height="9" fill="#f3efe3"/><rect x="770" y="400" width="130" height="40" rx="6" fill="#2a2740"/><circle cx="795" cy="420" r="8" fill="#ffd166"/><rect x="812" y="414" width="70" height="10" rx="3" fill="#5ab4e6"/>`
+  :`<g><rect x="760" y="356" width="14" height="40" fill="#4caf6e"/><circle cx="767" cy="348" r="14" fill="#e85d75"/><circle cx="752" cy="358" r="10" fill="#ffd166"/><circle cx="782" cy="356" r="10" fill="#5ab4e6"/></g><g id="notes2" fill="#1d1b2e"><circle cx="560" cy="250" r="9"/><rect x="567" y="210" width="4" height="40"/><circle cx="620" cy="220" r="9"/><rect x="627" y="180" width="4" height="40"/></g>`;
+ const dangle=kam
+  ?`<path d="M0 0 V70" stroke="#1d1b2e" stroke-width="2"/><circle cy="88" r="20" fill="#ffd166" stroke="#b8481a" stroke-width="3"/><circle cy="84" r="6" fill="#b8481a"/><path d="M-6 92 Q0 102 6 92" stroke="#b8481a" stroke-width="3" fill="none"/>`
+  :`<path d="M0 0 V60" stroke="#1d1b2e" stroke-width="2"/><rect x="-22" y="60" width="44" height="34" rx="4" fill="#e85d75"/><path d="M-14 60 V94 M-5 60 V94 M5 60 V94 M14 60 V94" stroke="#7a2a3e" stroke-width="3"/><rect x="-26" y="58" width="8" height="38" rx="2" fill="#1d1b2e"/><rect x="18" y="58" width="8" height="38" rx="2" fill="#1d1b2e"/>`;
  room.innerHTML=`<rect width="960" height="540" fill="#8fd0f0"/>
-  <g id="far">${[0,1,2].map(i=>`<ellipse cx="${i*640+200}" cy="330" rx="260" ry="90" fill="#7cc576"/><ellipse cx="${i*640+520}" cy="340" rx="220" ry="70" fill="#5fb35f"/>`).join('')}</g>
-  <g id="near">${[0,1,2,3,4,5].map(i=>`<g transform="translate(${i*260},0)"><rect x="40" y="170" width="14" height="200" fill="#8a4b2a"/><circle cx="47" cy="170" r="54" fill="#4caf6e"/></g>`).join('')}</g>
-  <path fill-rule="evenodd" fill="${kam?'#2f4a66':'#7a3b1e'}" d="M0 0H960V540H0Z M110 60 H860 Q890 60 890 90 V320 H80 V100 Q80 60 110 60Z"/>
-  <path d="M480 60 V320" stroke="${kam?'#2f4a66':'#7a3b1e'}" stroke-width="18"/>
-  <path d="M0 340 Q480 300 960 340 V540 H0Z" fill="${kam?'#1f3247':'#5a2a12'}"/>
+  <g id="far">${[0,1,2].map(i=>`<ellipse cx="${i*640+200}" cy="300" rx="260" ry="90" fill="#7cc576"/><ellipse cx="${i*640+520}" cy="310" rx="220" ry="70" fill="#5fb35f"/>`).join('')}</g>
+  <g id="near">${[0,1,2,3,4,5].map(i=>`<g transform="translate(${i*260},0)"><rect x="40" y="150" width="14" height="200" fill="#8a4b2a"/><circle cx="47" cy="150" r="54" fill="#4caf6e"/></g>`).join('')}</g>
+  <path fill-rule="evenodd" fill="${trim}" d="M0 0H960V540H0Z M170 64 H690 Q712 64 722 84 L800 290 H170 Q150 290 150 270 V84 Q150 64 170 64Z M836 64 H960 V320 H930 Z"/>
+  <rect width="960" height="40" fill="${dash}"/>
+  <path d="M0 330 H960 V540 H0Z" fill="${trim}"/>
+  <path d="M600 540 V400 Q640 350 760 350 H960 V540Z" fill="${dash}"/>
+  <circle cx="900" cy="380" r="22" fill="#2a2740"/><path d="M900 380 L912 366" stroke="#ffd166" stroke-width="4"/>
   ${props}
-  <g transform="translate(250,0)">
-   <path d="M-120 560 V430 Q-120 360 -20 360 H40 Q120 360 120 430 V560Z" fill="${kam?'#4a4f5c':'#7a5bb0'}"/>
-   <circle cy="270" r="74" fill="#f6c9a0"/>
-   ${kam?'<path d="M-78 250 Q-60 170 20 186 Q70 196 78 240 Z" fill="#1d1b2e"/><rect x="30" y="200" width="90" height="16" rx="8" fill="#1d1b2e"/>':'<path d="M-82 300 Q-90 180 0 180 Q80 180 82 250 Q40 214 -20 220 Q-60 226 -82 300Z" fill="#7a5bb0"/><circle cx="-30" cy="196" r="12" fill="#e85d75"/>'}
-   <circle cx="34" cy="262" r="7" fill="#1d1b2e"/><path id="mo" transform="translate(40,288)" d="${mouth(0)}" stroke="#1d1b2e" stroke-width="7" fill="none" stroke-linecap="round"/>
-   <path d="M60 420 L170 380" stroke="#f6c9a0" stroke-width="26" stroke-linecap="round"/>
-   ${kam?'<rect x="120" y="370" width="30" height="20" rx="5" fill="#ffd166" transform="rotate(-20 135 380)"/>':''}
+  <g transform="translate(140,0)"><rect x="-50" y="120" width="110" height="80" rx="24" fill="${seat}"/><rect x="-80" y="210" width="170" height="360" rx="44" fill="${seat}"/><path d="M-40 240 V520 M40 240 V520" stroke="${dash}" stroke-width="6" opacity=".35"/></g>
+  <g transform="translate(400,0)">
+   <path d="M-150 560 V420 Q-150 350 -50 350 H30 Q110 350 120 430 V560Z" fill="${kam?'#4a4f5c':'#7a5bb0'}"/>
+   <rect x="-26" y="300" width="52" height="60" fill="#f6c9a0"/>
+   <circle cy="250" r="72" fill="#f6c9a0"/><path d="M66 240 Q90 256 68 270" fill="#f6c9a0"/>
+   ${kam?'<path d="M-76 236 Q-70 170 0 172 Q64 174 72 220 Z" fill="#1d1b2e"/><rect x="20" y="196" width="96" height="16" rx="8" fill="#1d1b2e"/><path d="M24 226 L50 220" stroke="#1d1b2e" stroke-width="6" stroke-linecap="round"/>':'<path d="M-80 300 Q-92 172 0 174 Q74 176 76 224 Q34 202 -16 208 Q-60 214 -80 300Z" fill="#7a5bb0"/><circle cx="-34" cy="190" r="13" fill="#e85d75"/>'}
+   <circle cx="40" cy="244" r="7" fill="#1d1b2e"/>
+   <path id="mo" transform="translate(48,290)" d="${mouth(0)}" stroke="#1d1b2e" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <path d="M40 410 L220 360" stroke="${kam?'#4a4f5c':'#7a5bb0'}" stroke-width="40" stroke-linecap="round"/><circle cx="232" cy="356" r="20" fill="#f6c9a0"/>
+   ${kam?'<rect x="176" y="358" width="30" height="20" rx="5" fill="#ffd166" transform="rotate(-15 191 368)"/>':''}
   </g>
-  <ellipse cx="300" cy="420" rx="110" ry="40" fill="none" stroke="#1d1b2e" stroke-width="18" transform="rotate(-70 300 420)"/>
-  <g transform="translate(820,0)"><circle cy="470" r="110" fill="#f6c9a0"/><path d="M-116 470 Q-120 340 0 340 Q120 340 116 440 Q60 400 0 404 Q-70 410 -116 470Z" fill="#ffd166"/><path d="M-120 560 V540 Q-120 500 0 500 Q120 500 120 540 V560Z" fill="#e85d75"/></g>`;
+  <path d="M640 330 L700 440" stroke="#1d1b2e" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="640" cy="330" rx="24" ry="104" fill="none" stroke="#1d1b2e" stroke-width="18" transform="rotate(-18 640 330)"/>
+  <path d="M880 40 V62" stroke="#1d1b2e" stroke-width="8"/><rect x="826" y="60" width="108" height="34" rx="10" fill="#1d1b2e"/><rect x="834" y="66" width="92" height="22" rx="6" fill="#b9d9ea"/>
+  <g id="dangle" transform="translate(880,94)">${dangle}</g>`;
  $('lbl').textContent='rm_autoban';
  nextQ();
 }
@@ -149,6 +160,7 @@ function loop(t){
  const no=$('notes2');if(no)no.setAttribute('transform',`translate(0,${-((t/30)%40)})`);
  const li=$('lights');if(li)[...li.children].forEach((c,i)=>c.setAttribute('opacity',((Math.floor(t/300)+i)%3)?1:.3));
  const fa=$('far2');if(fa){const s=Math.max(.2,1-((t/4000)%1));fa.setAttribute('transform',`translate(480 323) scale(${s}) translate(-480 -323)`);}
+ const dg=$('dangle');if(dg)dg.setAttribute('transform',`translate(880,94) rotate(${Math.sin(t/260)*14})`);
  const tw=$('tw');if(tw){const x=((t/8)%1100)-80;tw.setAttribute('transform',`translate(${x},${470-Math.abs(Math.sin(t/180))*20}) rotate(${t/4})`);}
  requestAnimationFrame(loop);
 }

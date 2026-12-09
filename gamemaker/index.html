@@ -347,7 +347,7 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
   <table>
     <tr><th style="width:20%">Room</th><th style="width:38%">Háttér, rétegenként</th><th>Díszlet és mozgás</th></tr>
     <tr><td class="mono blue" style="font-size:24px">rm_utszel</td><td>ég · távoli dombok · aszfalt</td><td>úszó felhők; begördül a jármű kivágása; szalagkorlát az előtérben</td></tr>
-    <tr><td class="mono blue" style="font-size:24px">rm_autoban</td><td>ég · dombok (lassan) · fák, oszlopok (gyorsan) – az ablakon túl</td><td>utastér-keret: ajtó, oszlop, műszerfal, kormány – sofőrönként más színben</td></tr>
+    <tr><td class="mono blue" style="font-size:24px">rm_autoban</td><td>ég · dombok (lassan) · fák, oszlopok (gyorsan) – az ablakon túl</td><td>balra a vezetőülés háttámlája, középen a sofőr, jobbra kormány, műszerfal és a visszapillantó, rajta egy lengő tárgy</td></tr>
     <tr><td class="mono blue" style="font-size:24px">rm_fesztival</td><td>esti ég · színpad · sátrak · füves tér</td><td>villogó izzósor; a stoppos ünnepel</td></tr>
     <tr><td class="mono blue" style="font-size:24px">rm_senki_foldje</td><td>sápadt ég · üres síkság · egyetlen út a horizontig</td><td>„Fesztivál 214 km” tábla; gördülő ördögszekér; a jármű pöttyé zsugorodik</td></tr>
   </table>
@@ -361,7 +361,7 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
   <table>
     <tr><th style="width:24%">Elem</th><th style="width:34%">Sprite</th><th style="width:12%">Képkocka</th><th>Megjegyzés</th></tr>
     <tr><td>Stoppos az útszélen</td><td class="mono" style="font-size:22px">spr_stoppos_huvelyk<br>spr_stoppos_var</td><td>1–2</td><td>félközeli, mellmagasságban vágva</td></tr>
-    <tr><td>Stoppos az autóban</td><td class="mono" style="font-size:22px">spr_stoppos_hatul</td><td>1</td><td>hátulról, a kép sarkában</td></tr>
+    <tr><td>Lengő tárgy a visszapillantón</td><td class="mono" style="font-size:22px">spr_lengo_kamionos<br>spr_lengo_zenesz</td><td>1</td><td>Szent Kristóf-érem, kis harmonika – ez is jel</td></tr>
     <tr><td>Stoppos a végén</td><td class="mono" style="font-size:22px">spr_stoppos_unnepel<br>spr_stoppos_egyedul</td><td>1–2</td><td>kicsi alak a nagy térben</td></tr>
     <tr><td>Jármű kivágása</td><td class="mono" style="font-size:22px">spr_kamion_ajto<br>spr_auto_ablak</td><td>1</td><td>csak ajtó és ablak – itt vannak a jelek</td></tr>
     <tr><td>Sofőr az ablakban</td><td class="mono" style="font-size:22px">spr_sofor_kamionos_ablak<br>spr_sofor_zenesz_ablak</td><td>1–2</td><td>biccent, integet</td></tr>
@@ -592,7 +592,7 @@ html,body{margin:0;height:100%;background:#0f0e18;overflow:hidden;font-family:'S
     <div style="width:820px;display:flex;flex-direction:column;gap:8px">
       <p class="mono muted" style="font-size:22px">rm_autoban · RÉTEGEK (a felső kerül előre)</p>
       <div class="act" style="border-left-color:#ff7a3d"><b>Instances</b>: a sofőr (obj_beszelgetes)</div>
-      <div class="act" style="border-left-color:#4a4f5c"><b>Utastér</b> <span class="muted">– Asset</span>: műszerfal, kormány, ülések, apróságok</div>
+      <div class="act" style="border-left-color:#4a4f5c"><b>Utastér</b> <span class="muted">– Asset</span>: háttámla, kormány, műszerfal, visszapillantó, apróságok</div>
       <div class="act" style="border-left-color:#4caf6e"><b>Közeli táj</b> <span class="muted">– Background, Horizontal Speed: -8</span>: fák, oszlopok</div>
       <div class="act" style="border-left-color:#7cc576"><b>Távoli táj</b> <span class="muted">– Background, Horizontal Speed: -2</span>: dombok</div>
       <div class="act" style="border-left-color:#5ab4e6"><b>Ég</b> <span class="muted">– Background</span>: egyetlen színátmenetes kép</div>
