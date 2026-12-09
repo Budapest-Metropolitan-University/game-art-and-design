@@ -57,6 +57,9 @@ html,body{margin:0;height:100%;background:#0a0908;overflow:hidden;font-family:'P
 /* kártyák, táblázat */
 .cards{display:grid;gap:24px}.cards.c3{grid-template-columns:repeat(3,1fr);gap:40px}.cards.c5{grid-template-columns:repeat(5,1fr)}
 .card{background:var(--panel);padding:36px;display:flex;flex-direction:column;gap:14px}
+.card a.go{margin-top:auto;align-self:flex-start;font-size:20px;letter-spacing:2px;text-transform:uppercase;color:var(--attr);text-decoration:none;border:1px solid var(--line);padding:10px 20px}
+.card.lesson{background:transparent;border:1px solid var(--line)}
+.card .src{font-size:20px!important;color:var(--mid)}
 .card .n{font-family:'EB Garamond',Georgia,serif;font-size:64px!important;line-height:1!important;color:var(--mid)}
 .card p{font-size:25px!important}
 table.t{border-collapse:collapse;width:100%}
@@ -482,6 +485,64 @@ table.t.sm td{font-size:24px;padding:8px 20px 8px 0}
   <p class="lead">Don Quijote attól lovag, hogy magára veszi a lovag jeleit. A jelrendszer olyan erős, hogy a szereplőt is megteremti.</p>
   <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
   <aside class="notes">Doré 1863-as illusztrációja. Cervantes hőse a jelekkel játszik: borbélytányérból sisakot csinál, gebéből harci lovat. A jel itt már paródia, de csak azért működik, mert a néző ismeri az eredetit.</aside>
+</section>
+
+
+<!-- M1 · korlát -->
+<section>
+  <p class="kick">Párhuzam</p>
+  <h2>A korlát szüli a jelet</h2>
+  <div class="cards c3">
+    <div class="card"><p class="who">Mario</p><p class="src">videojáték, 1981-től</p><p class="att">sapka,<br>bajusz,<br>kantáros nadrág</p><p>Néhány képpontból kellett embert rajzolni. A sapka miatt nem kellett haj, a bajusz miatt száj, a kantáros nadrág pedig láthatóvá tette a kar mozgását.</p><a class="go" href="https://en.wikipedia.org/wiki/Mario" target="_blank" rel="noopener">Kép ↗</a></div><div class="card"><p class="who">Link</p><p class="src">The Legend of Zelda</p><p class="att">zöld ruha,<br>csúcsos sapka</p><p>A zöld ruhás hőst sokan Zeldának hívják, pedig Zelda a hercegnő. A jel erősebbnek bizonyult, mint a név.</p><a class="go" href="https://en.wikipedia.org/wiki/Link_(The_Legend_of_Zelda)" target="_blank" rel="noopener">Kép ↗</a></div><div class="card lesson"><p class="kick" style="margin:0!important">Tanulság</p><p class="lead" style="color:var(--hi)">A jó jel kicsiben is működik. Ha néhány képpontból is azonosítható, akkor mindenhol az.</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Miyamoto saját elmondása szerint Mario külsejét a technika korlátai diktálták: a forma a funkcióból jött. A korlát nem akadály volt, hanem a jel forrása.</aside>
+</section>
+
+<!-- M2 · autó és otthon -->
+<section>
+  <p class="kick">Párhuzam</p>
+  <h2>A jel lehet autó és otthon</h2>
+  <div class="cards c3">
+    <div class="card"><p class="who">Columbo hadnagy</p><p class="src">tévésorozat, 1968–2003</p><p class="att">gyűrött ballonkabát,<br>szivar,<br>Peugeot 403</p><p>A kabátot Peter Falk maga vette egy esős napon, a szivar is az ő ötlete volt. A jeleket a színész hozta a szerepbe.</p><a class="go" href="https://en.wikipedia.org/wiki/Lieutenant_Columbo" target="_blank" rel="noopener">Kép ↗</a></div><div class="card"><p class="who">Petrocelli</p><p class="src">tévésorozat, 1974–1976</p><p class="att">lakókocsi,<br>befejezetlen ház,<br>régi kisteherautó</p><p>Feleségével lakókocsiban él, amíg a házuk elkészül, de a ház a sorozat végéig sem lesz kész. A félkész otthon a szereplőt jellemzi.</p><a class="go" href="https://en.wikipedia.org/wiki/Petrocelli" target="_blank" rel="noopener">Kép ↗</a></div><div class="card lesson"><p class="kick" style="margin:0!important">Tanulság</p><p class="lead" style="color:var(--hi)">A jel kiléphet a szereplő kezéből: lehet autó, ház, kutya. A néző ezekről is azonosítja.</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Falk úgy érezte, a kabát, a szivar és a Peugeot már elég kellék, mégis kapott egy basset kutyát is. Jó kérdés a hallgatóknak: hány jel kell egy szereplőnek, és mikor lesz túl sok?</aside>
+</section>
+
+<!-- M3 · mozdulat -->
+<section>
+  <p class="kick">Párhuzam</p>
+  <h2>A mozdulat is attribútum</h2>
+  <div class="cards c3">
+    <div class="card"><p class="who">Humphrey Bogart</p><p class="src">színész</p><p class="att">hüvelykujj<br>végighúzva a szájon</p><p>Saját, természetes mozdulata volt, nem egy szerephez tartozott.</p><a class="go" href="https://en.wikipedia.org/wiki/Humphrey_Bogart" target="_blank" rel="noopener">Kép ↗</a></div><div class="card"><p class="who">Michel Poiccard</p><p class="src">Kifulladásig, 1960 · Belmondo</p><p class="att">ugyanaz a mozdulat,<br>idézetként</p><p>Bogart plakátja előtt áhítattal suttogja: „Bogey”, és végighúzza a hüvelykujját a száján. A jelet átveszi, mint egy tanítvány.</p><a class="go" href="https://en.wikipedia.org/wiki/Breathless_(1960_film)" target="_blank" rel="noopener">Kép ↗</a></div><div class="card"><p class="who">Patricia</p><p class="src">Kifulladásig, utolsó kép</p><p class="att">a mozdulat<br>továbbadva</p><p>Michel halála után a kamerába néz, és megérinti az ajkát. A jel a következő szereplőre száll.</p><a class="go" href="https://en.wikipedia.org/wiki/Breathless_(1960_film)" target="_blank" rel="noopener">Kép ↗</a></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">A mozdulat nem kellék, mégis pontosan úgy működik: hordozható, idézhető, továbbadható. Egy színész ticjéből egy film jelképe lett, aztán egy másik szereplő öröksége.</aside>
+</section>
+
+<!-- M4 · test és jelmez -->
+<section>
+  <p class="kick">Párhuzam</p>
+  <h2>A test és a jelmez mesél</h2>
+  <div class="cards c3">
+    <div class="card"><p class="who">Dr. Finkelstein</p><p class="src">Karácsonyi lidércnyomás, 1993</p><p class="att">felnyitható koponya,<br>tolószék</p><p>Ha gondolkodik, felnyitja a koponyáját, és megvakarja az agyát. A gondolkodás testi mozdulattá vált.</p><a class="go" href="https://en.wikipedia.org/wiki/List_of_The_Nightmare_Before_Christmas_characters" target="_blank" rel="noopener">Kép ↗</a></div><div class="card"><p class="who">Ole Munch</p><p class="src">Fargo, 5. évad, 2023</p><p class="att">kilt,<br>kopott tweedkabát,<br>tálhaj</p><p>Évszázados walesi bűnevő. Ruhája évszázadok alatt összeszedett, viseltes darabokból áll: a jelmez az életkorát mondja el.</p><a class="go" href="https://bamfstyle.com/2024/02/21/fargo-s5-munch/" target="_blank" rel="noopener">Kép ↗</a></div><div class="card"><p class="who">Van der Weyden parancsnok</p><p class="src">P’tit Quinquin, 2014</p><p class="att">arcrándulások,<br>ticek</p><p>Bernard Pruvost valódi ticjei. A rendező a színész saját testére építi a szereplő jelét.</p><a class="go" href="https://en.wikipedia.org/wiki/P%27tit_Quinquin_(film)" target="_blank" rel="noopener">Kép ↗</a></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Finkelsteinnél a test kitalált, Munchnál a ruha, Van der Weydennél a színész valódi teste a jel. Érdemes megbeszélni, mit jelent ez tervezői szempontból: mikor találunk ki egy jelet, és mikor találjuk meg.</aside>
+</section>
+
+<!-- M5 · a hiány -->
+<section>
+  <p class="kick">Párhuzam</p>
+  <h2>A hiány is lehet jel</h2>
+  <div class="cards c3">
+    <div class="card"><p class="who">Godot</p><p class="src">Samuel Beckett: Godot-ra várva, 1953</p><p class="att">nincs jelen,<br>csak várnak rá</p><p>A címszereplő egyszer sem lép színpadra. Mindent, amit tudunk róla, a várakozás és a többiek beszéde mondja el.</p><a class="go" href="https://en.wikipedia.org/wiki/Waiting_for_Godot" target="_blank" rel="noopener">Bővebben ↗</a></div>
+    <div class="card"><p class="who">Columbo felesége</p><p class="src">Columbo, tévésorozat</p><p class="att">soha nem látjuk</p><p>Columbo folyton emlegeti, mégsem jelenik meg. A képet a néző rajzolja meg magának.</p><a class="go" href="https://en.wikipedia.org/wiki/Lieutenant_Columbo" target="_blank" rel="noopener">Bővebben ↗</a></div>
+    <div class="card lesson"><p class="kick" style="margin:0!important">Tanulság</p><p class="lead" style="color:var(--hi)">A tervező nemcsak hozzáad, el is vehet. Ami hiányzik, az arc, a megjelenés vagy maga a szereplő, ugyanúgy azonosít.</p></div>
+  </div>
+  <p class="foot"></p><p class="series">Attribútumok · I. rész</p>
+  <aside class="notes">Godot az attribútum legtisztább esete: semmi sincs, csak a jel helye. A szentek ábrázolásában az arc hiánya tette szükségessé az attribútumot; Godotnál már maga a szereplő hiányzik, és a hiány lesz a jele.</aside>
 </section>
 
 <!-- 17 · tanulság -->
