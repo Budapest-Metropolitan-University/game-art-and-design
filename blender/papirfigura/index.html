@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Pálfi Szabolcs / Claude">
+<title>Teniszező nyúl – papírkivágás-figura mozgatása Blenderben</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500..700&family=Nunito+Sans:wght@400..800&family=Rubik:wght@400..800&display=swap">
+<style>
+* { box-sizing:border-box; }
+html,body { margin:0; height:100%; background:#0f2a24; overflow:hidden; }
+#stage { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+:where(#stage)>section { position:absolute; inset:0; width:1920px; height:1080px; overflow:hidden; padding:92px 112px 80px; box-sizing:border-box; font-family:'Nunito Sans', Arial, sans-serif; font-size:34px; line-height:1.4; color:#2B2420; display:flex; flex-direction:column; gap:40px; }
+.vil { background:#F6EEDD; }
+.sotet { background:#17483D; color:#F6EEDD; }
+h1 { font-family:'Rubik', Arial, sans-serif; font-weight:800; font-size:128px; line-height:1.02; margin:0; }
+h2 { font-family:'Rubik', Arial, sans-serif; font-weight:700; font-size:64px; line-height:1.1; margin:0; color:#17483D; }
+.sotet h2 { color:#F6EEDD; }
+h3 { font-family:'Rubik', Arial, sans-serif; font-weight:600; font-size:36px; line-height:1.2; margin:0; }
+p { margin:0; font-size:34px; }
+.c { font-family:'JetBrains Mono', 'Courier New', monospace; font-weight:600; font-size:30px; color:#1B6B59; }
+.k { font-family:'Rubik', Arial, sans-serif; font-weight:600; font-size:30px; background:#2B2420; color:#F6EEDD; border-radius:8px; padding:3px 13px; }
+.sotet .k { background:#F6EEDD; color:#17483D; font-size:34px; }
+.row { display:flex; gap:56px; align-items:flex-start; }
+.col { display:flex; flex-direction:column; gap:32px; }
+.big { font-size:42px; line-height:1.3; font-weight:700; }
+.pic { position:relative; flex:none; }
+.pic img { border-radius:20px; display:block; }
+.b { position:absolute; width:48px; height:48px; line-height:48px; box-sizing:border-box; border-radius:24px; text-align:center; font-family:'Rubik', Arial, sans-serif; font-weight:700; font-size:26px; background:#2B2420; color:#F6EEDD; }
+table { border-collapse:collapse; font-size:30px; line-height:1.3; }
+th { text-align:left; font-family:'Rubik', Arial, sans-serif; font-weight:600; font-size:26px; color:#17483D; padding:10px 14px; border-bottom:3px solid #17483D; }
+td { padding:13px 14px; border-bottom:1px solid #CDBFA3; vertical-align:top; }
+.nagy td { padding:18px 14px; font-size:34px; }
+.big .c { font-size:40px; }
+.tip { background:#F2B544; color:#2B2420; border-radius:18px; padding:24px 32px; box-sizing:border-box; }
+.tip p { font-size:32px; line-height:1.38; }
+.tip .c { color:#17483D; }
+.steps { display:flex; flex-direction:column; gap:34px; }
+.st h3 { font-size:42px; }
+.st p { font-size:35px; }
+.step { display:flex; gap:32px; align-items:flex-start; }
+.step .num { width:84px; height:84px; line-height:84px; border-radius:42px; background:#17483D; color:#F6EEDD; text-align:center; font-family:'Rubik', Arial, sans-serif; font-weight:700; font-size:36px; flex:none; }
+.st { display:flex; flex-direction:column; gap:6px; width:1560px; }
+.cards { display:flex; gap:38px; align-items:stretch; }
+.card { background:#FFFAEF; border-radius:20px; overflow:hidden; display:flex; flex-direction:column; flex:none; }
+.card img { display:block; object-fit:cover; }
+.ct { padding:20px 26px 24px; display:flex; flex-direction:column; gap:6px; }
+.box { flex:1; border-radius:24px; padding:40px 42px; display:flex; flex-direction:column; gap:20px; box-sizing:border-box; }
+.box p { font-size:34px; }
+.box h3 { font-size:42px; }
+.box .huge { font-family:'Rubik', Arial, sans-serif; font-weight:800; font-size:128px; line-height:1; }
+.a { background:#CFE3D8; }
+.box.b { position:static; width:auto; height:auto; line-height:1.4; text-align:left; font-family:'Nunito Sans', Arial, sans-serif; font-weight:400; background:#FBD3C1; color:#2B2420; border-radius:24px; }
+.box.c { font-family:'Nunito Sans', Arial, sans-serif; font-weight:400; color:#2B2420; background:#F8DFA6; }
+.leg { display:flex; flex-direction:column; gap:22px; }
+.lr { display:flex; gap:24px; align-items:center; }
+.lr p { font-size:36px; }
+.sw { width:48px; height:48px; border-radius:24px; flex:none; }
+.sarga { background:#EBA500; } .narancs { background:#FF6E00; } .piros { background:#E62832; } .kek { background:#1478E6; } .zold { background:#1E963C; } .lila { background:#9628AA; }
+.ui { position:relative; height:200px; }
+.ui img { border-radius:12px; display:block; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px 40px; }
+.g { background:#FFFAEF; border-radius:18px; padding:26px 30px; display:flex; flex-direction:column; gap:8px; }
+.two2 { grid-template-columns:1fr 1fr; }
+.two2 p { font-size:30px; }
+.keys { gap:22px 34px; }
+.keys .g { background:#236353; gap:8px; padding:18px 30px; }
+.g p { font-size:31px; }
+.ct p { font-size:31px; }
+.sotet .tip { color:#2B2420; }
+.half { position:absolute; left:940px; top:0; width:980px; height:1080px; }
+.half img { display:block; }
+.cov { position:absolute; left:112px; top:330px; width:760px; display:flex; flex-direction:column; gap:36px; }
+.cov p { font-size:44px; line-height:1.3; }
+
+#stage>section[hidden] { display:none !important; }
+.card, .g { min-width:0; }
+#stage a { color:#1B6B59; font-weight:700; }
+video { display:block; flex:none; background:#E8DCC4; }
+#bar { position:fixed; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; gap:16px; padding:10px; color:#8a7f6c; font:14px 'JetBrains Mono',monospace; opacity:.15; transition:opacity .2s; }
+#bar:hover, body.touch #bar { opacity:1; }
+#bar button { background:#17483D; color:#F6EEDD; border:0; border-radius:4px; padding:8px 16px; font:inherit; cursor:pointer; }
+@media print { html,body { overflow:visible; background:#fff; } #stage { position:static; transform:none !important; } #stage>section { position:relative; display:flex !important; page-break-after:always; } #bar { display:none; } }
+</style></head><body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="sotet">
+<div class="half"><img src="img/cimlap.jpg" alt="A teniszező nyúl adogatás közben, ütővel eltalálja a labdát" style="width:980px;height:1080px;object-fit:cover"></div>
+<div class="cov"><h1>Teniszező nyúl</h1><p>Papírkivágás-figura mozgatása csontvázzal, Blenderben</p></div>
+</section>
+
+<!-- 2 -->
+<section class="vil">
+<h2>Egy figura, egy csontváz, sok mozgás</h2>
+<div class="cards three">
+<div class="box a"><p class="huge">20</p><h3>rajzolt réteg</h3><p>A PSD külön rétegei: fej, fülek, törzs, végtagok, cipők, ütő, labda, farok. Minden réteg egy kivágott papírdarab.</p></div>
+<div class="box b"><p class="huge">1</p><h3>csontváz (rig)</h3><p>A neve <span class="c">Nyul_RIG</span>. Ez fogja össze a darabokat, és ezt mozgatjuk. A rajzokhoz nem kell nyúlni.</p></div>
+<div class="box c"><p class="huge">∞</p><h3>mozgás (action)</h3><p>Adogatás, integetés, ugrás: mind külön, névvel mentett mozgás. Új mozgáshoz nem kell új csontváz.</p></div></div>
+<div class="tip"><p>A pupillát és a szájat külön választottuk a fejtől, és szemhéjat is kapott a figura. Ezért tud nézni, pislogni és mosolyogni.</p></div>
+</section>
+
+<!-- 3 -->
+<section class="vil">
+<h2>Az első lépések a fájlban</h2>
+<div class="steps"><div class="step"><p class="num">1</p><div class="st"><h3>Nyisd meg a fájlt</h3><p>Blender 4.5 vagy újabb kell hozzá. Rögtön mentsd el saját néven: <b>File &gt; Save As</b>.<br><a href="Teniszezo_nyul_rig_papir_v2.blend" download>A nyúl Blender-fájljának letöltése (6 MB)</a></p></div></div><div class="step"><p class="num">2</p><div class="st"><h3>Válaszd ki a csontvázat</h3><p>Kattints valamelyik színes fogantyúra. Ha nem vagy <span class="c">Pose Mode</span>-ban, nyomj <span class="k">Ctrl</span> <span class="k">Tab</span>-ot.</p></div></div><div class="step"><p class="num">3</p><div class="st"><h3>Forgass és mozgass</h3><p><span class="k">R</span> forgat, <span class="k">G</span> mozgat. Kattintás elfogadja, <span class="k">Esc</span> elveti.</p></div></div><div class="step"><p class="num">4</p><div class="st"><h3>Állítsd vissza alaphelyzetbe</h3><p>Az egér legyen a 3D nézet fölött: <span class="k">A</span>, majd <span class="k">Alt</span> <span class="k">G</span> és <span class="k">Alt</span> <span class="k">R</span>.</p></div></div></div><div class="tip"><p>A visszaállítás csak a kijelölt fogantyúkra hat. Egyetlen kar visszaállításához azt jelöld ki, és az <span class="k">A</span>-t hagyd ki.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="vil">
+<h2>A fogantyúk színe megmutatja, mit mozgatnak</h2>
+<div class="row"><div class="pic" style="width:760px;height:760px"><img src="img/fog_mind.jpg" alt="A nyúl az összes színes fogantyúval" style="width:760px;height:760px;"></div>
+<div class="col" style="width:860px"><div class="leg"><div class="lr"><div class="sw sarga"></div><p><b>Sárga</b>: az egész figura és a súlypont</p></div><div class="lr"><div class="sw narancs"></div><p><b>Narancs</b>: csípő, törzs és fej</p></div><div class="lr"><div class="sw piros"></div><p><b>Piros</b>: a nyúl jobb oldala (R)</p></div><div class="lr"><div class="sw kek"></div><p><b>Kék</b>: a nyúl bal oldala (L)</p></div><div class="lr"><div class="sw zold"></div><p><b>Zöld</b>: fülek, farok, labda, tekintet, pislogás</p></div><div class="lr"><div class="sw lila"></div><p><b>Lila</b>: a szemek és a száj részletei</p></div></div>
+<div class="tip"><p>A jobb és a bal a nyúl saját jobbja és balja. Az ütő a jobb kezében van, vagyis a képen bal oldalt.</p></div></div></div>
+</section>
+
+<!-- 5 -->
+<section class="vil">
+<h2>A törzs fogantyúi</h2>
+<div class="row"><div class="pic" style="width:760px;height:760px"><img src="img/fog_test.jpg" alt="A törzs fogantyúi a nyúlon, számozva" style="width:760px;height:760px;"><p class="b n" style="left:227px;top:697px">1</p><p class="b n" style="left:295px;top:453px">2</p><p class="b n" style="left:388px;top:609px">3</p><p class="b n" style="left:331px;top:503px">4</p><p class="b n" style="left:388px;top:392px">5</p><p class="b n" style="left:228px;top:300px">6</p></div>
+<div class="col" style="width:880px"><table class=""><tr><th style="width:60px"></th><th style="width:170px">Név</th><th style="width:650px">Mire való</th></tr><tr><td>1</td><td><span class="c">root</span></td><td>Az egész figura helye. Itt vannak a kapcsolók is.</td></tr><tr><td>2</td><td><span class="c">cog</span></td><td>A test súlypontja. A lábfejek közben a földön maradnak.</td></tr><tr><td>3</td><td><span class="c">hips</span></td><td>Csípő</td></tr><tr><td>4</td><td><span class="c">spine</span></td><td>Derék, hajlítja a törzset</td></tr><tr><td>5</td><td><span class="c">chest</span></td><td>Mellkas, viszi a karokat és a fejet</td></tr><tr><td>6</td><td><span class="c">head</span></td><td>Fej, viszi a füleket és az arcot</td></tr></table>
+<div class="tip"><p>Guggoláshoz, dőléshez és súlyáthelyezéshez a <span class="c">cog</span>-ot mozgasd, ne a <span class="c">root</span>-ot.</p></div></div></div>
+</section>
+
+<!-- 6 -->
+<section class="vil">
+<h2>A karok és a lábak fogantyúi</h2>
+<div class="row"><div class="pic" style="width:760px;height:760px"><img src="img/fog_veg.jpg" alt="A végtagok fogantyúi a nyúlon, számozva" style="width:760px;height:760px;"><p class="b n" style="left:269px;top:453px">1</p><p class="b n" style="left:233px;top:500px">2</p><p class="b n" style="left:201px;top:565px">3</p><p class="b n" style="left:294px;top:584px">4</p><p class="b n" style="left:278px;top:636px">5</p><p class="b n" style="left:259px;top:690px">6</p><p class="b n" style="left:576px;top:535px">7</p><p class="b n" style="left:500px;top:631px">8</p></div>
+<div class="col" style="width:880px"><table class=""><tr><th style="width:90px"></th><th style="width:340px">Név</th><th style="width:450px">Mire való</th></tr><tr><td>1</td><td><span class="c">upperarm</span></td><td>Felkar, forgatással</td></tr><tr><td>2</td><td><span class="c">forearm</span></td><td>Alkar, forgatással</td></tr><tr><td>3</td><td><span class="c">hand</span></td><td>Kézfej; a jobb kéz az ütőt is viszi</td></tr><tr><td>4–6</td><td><span class="c">thigh</span> <span class="c">shin</span> <span class="c">foot</span></td><td>Comb, lábszár, lábfej; csak FK-ban</td></tr><tr><td>7</td><td><span class="c">ik_hand</span></td><td>A kéz húzása; csak IK-ban</td></tr><tr><td>8</td><td><span class="c">ik_foot</span></td><td>A lábfej húzása, a láb követi</td></tr></table>
+<div class="tip"><p>Minden névhez oldal tartozik: <span class="c">upperarm.R</span> a jobb, <span class="c">upperarm.L</span> a bal felkar.</p></div></div></div>
+</section>
+
+<!-- 7 -->
+<section class="vil">
+<h2>Forgatás (FK) vagy húzás (IK)</h2>
+<div class="cards two">
+<div class="box a"><h3>FK: forgatod az ízületeket</h3><p>Felkar, alkar, kéz: sorban, vállból kifelé haladva. Szép íveket ad.</p><p><b>Mikor jó?</b> Ütés, integetés, lendület.</p><p>A karok alapból így működnek: <span class="c">Kar_IK</span> = 0</p></div>
+<div class="box b"><h3>IK: húzod a végét</h3><p>A kezet vagy a lábfejet teszed a helyére, a könyök és a térd követi.</p><p><b>Mikor jó?</b> Amikor valami egy helyben marad: talp a földön, kéz a csípőn.</p><p>A lábak alapból így működnek: <span class="c">Lab_IK</span> = 1</p></div></div>
+<div class="tip"><p>Ha az <span class="c">ik_hand</span> húzására nem történik semmi, a <span class="c">Kar_IK</span> kapcsoló 0-n áll. Állítsd 1-re. Ha az ízület rossz irányba hajlik, a <span class="c">Konyok_irany</span> vagy a <span class="c">Terd_irany</span> fordítja meg.</p></div>
+</section>
+
+<!-- 8 -->
+<section class="vil">
+<h2>Fülek, farok és labda</h2>
+<div class="row"><div class="pic" style="width:760px;height:760px"><img src="img/fog_arc.jpg" alt="A fülek, a farok és a labda fogantyúi, számozva" style="width:760px;height:760px;"><p class="b n" style="left:314px;top:207px">1</p><p class="b n" style="left:276px;top:140px">2</p><p class="b n" style="left:237px;top:74px">3</p><p class="b n" style="left:525px;top:542px">4</p><p class="b n" style="left:561px;top:649px">5</p></div>
+<div class="col" style="width:880px"><table class=""><tr><th style="width:60px"></th><th style="width:170px">Név</th><th style="width:650px">Mire való</th></tr><tr><td>1</td><td><span class="c">ear_1</span></td><td>A fül töve, az egész fület forgatja</td></tr><tr><td>2</td><td><span class="c">ear_2</span></td><td>A fül közepe</td></tr><tr><td>3</td><td><span class="c">ear_3</span></td><td>A fül hegye</td></tr><tr><td>4</td><td><span class="c">tail</span></td><td>Farok</td></tr><tr><td>5</td><td><span class="c">ball</span></td><td>Labda, szabadon mozgatható</td></tr></table>
+<div class="tip"><p>A fülek és a farok késve követik a testet: előbb mozdul a fej, aztán a fül töve, a közepe, végül a hegye. Ezt az animáció végén add hozzá.</p></div></div></div>
+</section>
+
+<!-- 9 -->
+<section class="vil">
+<h2>Az arc fogantyúi</h2>
+<div class="row"><div class="pic" style="width:880px;height:704px"><img src="img/fog_fej.jpg" alt="A nyúl feje az arc fogantyúival, számozva" style="width:880px;height:704px;"><p class="b n" style="left:416px;top:311px">1</p><p class="b n" style="left:470px;top:215px">2</p><p class="b n" style="left:240px;top:373px">3</p><p class="b n" style="left:236px;top:242px">4</p><p class="b n" style="left:415px;top:573px">5</p><p class="b n" style="left:288px;top:525px">6</p></div>
+<div class="col" style="width:770px"><table class=""><tr><th style="width:50px"></th><th style="width:290px">Név</th><th style="width:430px">Mire való</th></tr><tr><td>1</td><td><span class="c">gaze</span></td><td>Tekintet, a két szem együtt</td></tr><tr><td>2</td><td><span class="c">blink</span></td><td>Pislogás: húzd lefelé</td></tr><tr><td>3</td><td><span class="c">pupil</span></td><td>Egy pupilla külön</td></tr><tr><td>4</td><td><span class="c">blink.R / .L</span></td><td>Egy szem pislogása</td></tr><tr><td>5</td><td><span class="c">mouth</span></td><td>A száj egészben</td></tr><tr><td>6</td><td><span class="c">mouth_corner</span></td><td>Szájsarok, fel vagy le</td></tr></table>
+<div class="tip"><p>A pupilla nem tud kicsúszni a szemből, bátran húzhatod.</p></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="vil">
+<h2>Három kifejezés néhány mozdulattal</h2>
+<div class="cards"><div class="card" style="width:540px"><img src="img/arc1.jpg" alt="A nyúl oldalra és felfelé néz" style="width:540px;height:432px;"><div class="ct"><h3>Figyel</h3><p><span class="c">gaze</span> oldalra és felfelé</p></div></div><div class="card" style="width:540px"><img src="img/arc2.jpg" alt="A nyúl szeme félig csukva" style="width:540px;height:432px;"><div class="ct"><h3>Unatkozik</h3><p><span class="c">blink</span> félig lehúzva</p></div></div><div class="card" style="width:540px"><img src="img/arc3.jpg" alt="A nyúl kacsint és féloldalasan mosolyog" style="width:540px;height:432px;"><div class="ct"><h3>Kacsint</h3><p><span class="c">blink.L</span> teljesen lehúzva, <span class="c">mouth_corner.L</span> felhúzva</p></div></div></div>
+</section>
+
+<!-- 11 -->
+<section class="vil">
+<h2>Hol vannak a kapcsolók?</h2>
+<div class="steps"><div class="step"><p class="num">1</p><div class="st"><h3>Kattints a root fogantyúra</h3><p>Ez a talp alatti széles, sárga nyíl. Pose Mode-ban kell lenned.</p></div></div><div class="step"><p class="num">2</p><div class="st"><h3>Nyisd ki az oldalsó panelt</h3><p>Az egér legyen a 3D nézet fölött, és nyomj <span class="k">N</span>-t. Válaszd az <b>Item</b> fület.</p></div></div><div class="step"><p class="num">3</p><div class="st"><h3>Görgess le a Properties részig</h3><p>Ha csukva van, kattints a nevére. Itt írhatod át az értékeket.</p></div></div></div><div class="tip"><p>A kapcsolókat az alaphelyzetbe állítás nem érinti. Egy érték visszaállítása: jobb kattintás rajta, majd <b>Reset to Default Value</b>.</p></div>
+</section>
+
+<!-- 12 -->
+<section class="vil">
+<h2>A kapcsolók listája</h2>
+<table class="nagy"><tr><th style="width:480px">Kapcsoló</th><th style="width:220px">Alapérték</th><th style="width:980px">Mit csinál</th></tr><tr><td><span class="c">Kar_IK.R / .L</span></td><td>0</td><td>0 = forgatás, 1 = a kéz húzása</td></tr><tr><td><span class="c">Lab_IK.R / .L</span></td><td>1</td><td>0 = forgatás, 1 = a lábfej húzása</td></tr><tr><td><span class="c">Konyok_irany.R / .L</span></td><td>0</td><td>IK-ban megfordítja a könyök hajlását (0 vagy 1)</td></tr><tr><td><span class="c">Terd_irany.R / .L</span></td><td>0</td><td>IK-ban megfordítja a térd hajlását (0 vagy 1)</td></tr><tr><td><span class="c">Kar_elol.R / .L</span></td><td>0</td><td>0 = törzs mögött, 1 = törzs előtt, 2 = fej előtt</td></tr><tr><td><span class="c">Kez_L_poz</span></td><td>0</td><td>0 = nyitott kéz, 1 = labdafeldobó kéz</td></tr><tr><td><span class="c">Labda_kezben</span></td><td>0</td><td>1 = a labda a bal kézhez tapad</td></tr><tr><td><span class="c">Labda_latszik</span></td><td>1</td><td>0 = rejtve, 1 = látszik</td></tr></table>
+</section>
+
+<!-- 13 -->
+<section class="vil">
+<h2>A kar rétegsorrendje: Kar_elol</h2>
+<div class="cards"><div class="card" style="width:540px"><img src="img/elol0.jpg" alt="A kar a törzs mögött van" style="width:540px;height:540px;"><div class="ct"><h3>0: törzs mögött</h3><p>Ez az alaphelyzet</p></div></div><div class="card" style="width:540px"><img src="img/elol1.jpg" alt="A kar a törzs előtt, a fej mögött van" style="width:540px;height:540px;"><div class="ct"><h3>1: törzs előtt</h3><p>A kar a mellkas elé kerül</p></div></div><div class="card" style="width:540px"><img src="img/elol2.jpg" alt="A kar és az ütő a fej előtt van" style="width:540px;height:540px;"><div class="ct"><h3>2: fej előtt</h3><p>A kéz és az ütő az arc elé kerül</p></div></div></div>
+</section>
+
+<!-- 14 -->
+<section class="vil">
+<h2>A bal kéz és a labda</h2>
+<div class="cards"><div class="card" style="width:540px"><img src="img/kez0.jpg" alt="Nyitott bal kéz" style="width:540px;height:400px;"><div class="ct"><h3>Nyitott kéz</h3><p><span class="c">Kez_L_poz</span> = 0</p></div></div><div class="card" style="width:540px"><img src="img/kez1.jpg" alt="Labdafeldobó bal kéz" style="width:540px;height:400px;"><div class="ct"><h3>Feldobó kéz</h3><p><span class="c">Kez_L_poz</span> = 1</p></div></div><div class="card" style="width:540px"><img src="img/kez2.jpg" alt="Labda a feldobó kézben" style="width:540px;height:400px;"><div class="ct"><h3>Labda a kézben</h3><p><span class="c">Labda_kezben</span> = 1</p></div></div></div><div class="tip"><p>Elengedéskor a <span class="c">Labda_kezben</span> 0-ra vált, és onnan a <span class="c">ball</span> fogantyút animálod. Ugyanazon a kockán tedd a labdát a tenyérhez, hogy ne ugorjon el.</p></div>
+</section>
+
+<!-- 15 -->
+<section class="vil">
+<h2>Az Action Editor fejléce</h2>
+<div class="ui"><img src="img/ui.png" alt="Az Action Editor fejléce a TESZT_adogatas mozgással és a Nyul_RIG slottal" style="width:1660px;height:117px;">
+<p class="b n" style="left:70px;top:141px">1</p><p class="b n" style="left:371px;top:141px">2</p><p class="b n" style="left:648px;top:141px">3</p><p class="b n" style="left:742px;top:141px">4</p><p class="b n" style="left:832px;top:141px">5</p><p class="b n" style="left:1226px;top:141px">6</p></div>
+<div class="grid"><div class="g"><h3>1. Lista</h3><p>Innen választod ki, melyik mozgás játszódjon le.</p></div><div class="g"><h3>2. A mozgás neve</h3><p>Kattints rá duplán, és átírhatod.</p></div><div class="g"><h3>3. Pajzs</h3><p>Megőrzi a mozgást a fájlban. Mindig legyen bekapcsolva.</p></div><div class="g"><h3>4. Másolás</h3><p>Külön változatot készít a kiválasztott mozgásból.</p></div><div class="g"><h3>5. X</h3><p>Kilépsz a mozgásból. Nem törli, csak leveszi a nyúlról.</p></div><div class="g"><h3>6. Slot</h3><p>Azt jelöli, hogy a mozgás a nyúlhoz tartozik. Ehhez nem kell nyúlni.</p></div></div>
+<p class="lab">Megnyitás: az alsó idővonal bal felső ikonjánál <b>Dope Sheet</b>, majd a mellette lévő listából <b>Action Editor</b>.</p>
+</section>
+
+<!-- 16 -->
+<section class="vil">
+<h2>Kilépés egy kész mozgásból</h2>
+<div class="steps"><div class="step"><p class="num">1</p><div class="st"><h3>Nézd meg a pajzsot</h3><p>Legyen bekapcsolva a mozgás neve mellett.</p></div></div><div class="step"><p class="num">2</p><div class="st"><h3>Kattints az X-re</h3><p>A mozgás neve melletti X-re, ne a <span class="c">Nyul_RIG</span> mellettire.</p></div></div><div class="step"><p class="num">3</p><div class="st"><h3>Állítsd vissza a pózt</h3><p>Egér a 3D nézet fölé: <span class="k">A</span>, <span class="k">Alt</span> <span class="k">G</span>, <span class="k">Alt</span> <span class="k">R</span>.</p></div></div><div class="step"><p class="num">4</p><div class="st"><h3>Állítsd vissza a kapcsolókat</h3><p>Az adogatás után: <span class="c">Labda_latszik</span> = 1, a <span class="c">Kar_elol</span>, <span class="c">Kez_L_poz</span> és <span class="c">Labda_kezben</span> = 0.</p></div></div></div><div class="tip"><p>Amíg egy mozgás ki van választva, a visszaállítás csak ideiglenes: a következő kockán a kulcsok visszahozzák a pózt.</p></div>
+</section>
+
+<!-- 17 -->
+<section class="vil">
+<h2>Új mozgás készítése</h2>
+<div class="steps"><div class="step"><p class="num">1</p><div class="st"><h3>New, név, pajzs</h3><p>Az X után megjelenik a <b>New</b> gomb. Nevezd el a mozgást, és kapcsold be a pajzsot.</p></div></div><div class="step"><p class="num">2</p><div class="st"><h3>Kezdőpóz az 1. kockán</h3><p>Állítsd be, majd <span class="k">A</span> (minden fogantyú) és <span class="k">I</span> (kulcs).</p></div></div><div class="step"><p class="num">3</p><div class="st"><h3>A következő fő póz</h3><p>Lépj tovább a kockán, állítsd be a pózt, és ismét <span class="k">A</span>, <span class="k">I</span>.</p></div></div><div class="step"><p class="num">4</p><div class="st"><h3>Kapcsolók kulcsozása</h3><p>Az egér legyen az érték fölött, és ott nyomj <span class="k">I</span>-t: a váltás előtt és a váltásnál is.</p></div></div><div class="step"><p class="num">5</p><div class="st"><h3>Lejátszás és időzítés</h3><p><span class="k">Szóköz</span> elindítja. A kijelölt kulcsokat az Action Editorban <span class="k">G</span>-vel húzod arrébb.</p></div></div></div>
+</section>
+
+<!-- 18 -->
+<section class="vil">
+<h2>Előbb a fő pózok, aztán a többi</h2>
+<div class="cards three">
+<div class="box a"><h3>1. Fő pózok</h3><p>Csak a hangsúlyos mozzanatokat kulcsold.</p><p>Jelöld ki a kulcsokat: <span class="k">T</span> &gt; <b>Constant</b>. A pózok átmenet nélkül váltanak, így tisztán látod az időzítést.</p></div>
+<div class="box b"><h3>2. Átmenetek</h3><p>Ha jó az időzítés: <span class="k">T</span> &gt; <b>Bezier</b>.</p><p>Jöhetnek a köztes pózok, az ívek, a lassítás és a gyorsítás.</p></div>
+<div class="box c"><h3>3. Késések</h3><p>A fülek és a farok kulcsait told el néhány kockával később.</p><p>A pislogás és a tekintet is most kerül a helyére.</p></div></div>
+<div class="tip"><p>A Blender alapból egyesével számolja a mozgást. Ha kettesével szeretnéd: maradj Constantnál, és minden második kockára tegyél pózt.</p></div>
+</section>
+
+<!-- 19 -->
+<section class="vil">
+<h2>Példa: az adogatás 72 kockán</h2>
+<div class="row"><video src="img/adogatas.mp4" poster="img/adogatas.jpg" aria-label="A nyúl feldobja és megüti a labdát" style="width:760px;height:760px;border-radius:20px;object-fit:cover" muted loop playsinline preload="auto"></video>
+<div class="col" style="width:880px"><table class=""><tr><th style="width:130px">Kocka</th><th style="width:750px">Mi történik</th></tr><tr><td>1</td><td>Kiindulás, labda a kézben</td></tr><tr><td>9</td><td>Előkészítés: lemegy a súlypont, az ütő oldalra indul</td></tr><tr><td>19</td><td>Feldobás: a test kinyúlik, a tekintet a labdát követi</td></tr><tr><td>31</td><td>Felhúzás: az ütő a fej mögött</td></tr><tr><td>37</td><td>Ütés: a kar a fej elé vált</td></tr><tr><td>43</td><td>Kilendülés: a fülek késve követik a testet</td></tr><tr><td>61</td><td>Vissza alaphelyzetbe</td></tr></table>
+<div class="tip"><p>A fájlban <span class="c">TESZT_adogatas</span> néven találod. 24 kocka másodpercenként, kettesével.</p></div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="vil">
+<h2>Ugrás a cog fogantyúval</h2>
+<div class="cards"><div class="card" style="width:394px"><img src="img/ugr0.jpg" alt="A nyúl alaphelyzetben" style="width:394px;height:540px;"><div class="ct"><h3>Alaphelyzet</h3><p>Talpak a földön</p></div></div><div class="card" style="width:394px"><img src="img/ugr1.jpg" alt="A nyúl guggol" style="width:394px;height:540px;"><div class="ct"><h3>Guggolás</h3><p><span class="c">cog</span> lefelé</p></div></div><div class="card" style="width:394px"><img src="img/ugr2.jpg" alt="A nyúl kinyúlik" style="width:394px;height:540px;"><div class="ct"><h3>Elrugaszkodás</h3><p><span class="c">cog</span> felfelé, a láb kinyúlik</p></div></div><div class="card" style="width:394px"><img src="img/ugr3.jpg" alt="A nyúl a levegőben" style="width:394px;height:540px;"><div class="ct"><h3>Levegőben</h3><p><span class="c">cog</span> és a két <span class="c">ik_foot</span> együtt</p></div></div></div>
+</section>
+
+<!-- 21 -->
+<section class="vil">
+<h2>Papírháttér és árnyék</h2>
+<div class="cards"><div class="card" style="width:540px"><img src="img/arny0.jpg" alt="Alig látszó árnyék" style="width:540px;height:400px;"><div class="ct"><h3>Távolság: 0,01</h3><p>A papírra simul</p></div></div><div class="card" style="width:540px"><img src="img/arny1.jpg" alt="Keskeny, finom árnyék" style="width:540px;height:400px;"><div class="ct"><h3>Távolság: 0,03</h3><p>A fájl alapértéke</p></div></div><div class="card" style="width:540px"><img src="img/arny2.jpg" alt="Széles árnyék" style="width:540px;height:400px;"><div class="ct"><h3>Távolság: 0,2</h3><p>A figura elemelkedik</p></div></div></div>
+<div class="grid two2"><p><b>Beállítás:</b> Object Mode-ban kattints a papírra, majd <span class="k">N</span> &gt; Item &gt; Properties: <span class="c">Arnyek_tavolsag</span>, <span class="c">Arnyek_erosseg</span>, <span class="c">Arnyek_lagysag</span>.</p>
+<p><b>Irány:</b> az <span class="c">Arnyek_feny</span> lámpa forgatása. <b>Átlátszó háttér:</b> kapcsold ki a <span class="c">Hatter</span> gyűjteményt. Az árnyék csak EEVEE-ben látszik.</p></div>
+</section>
+
+<!-- 22 -->
+<section class="vil">
+<h2>Ha valami nem működik</h2>
+<table class="nagy"><tr><th style="width:780px">Mit látsz</th><th style="width:900px">Mit tegyél</th></tr><tr><td>Húzom a kezet, de nem mozdul</td><td><span class="c">Kar_IK</span> = 1</td></tr><tr><td>Az adogatásban nem mozog a kar</td><td><span class="c">Kar_IK</span> = 0</td></tr><tr><td>A kar eltűnik a törzs vagy a fej mögött</td><td><span class="c">Kar_elol</span> = 1 vagy 2</td></tr><tr><td>Eltűnt a labda</td><td><span class="c">Labda_latszik</span> = 1</td></tr><tr><td>A póz visszaugrik, amikor kockát lépek</td><td>Nem kulcsoztad: <span class="k">A</span>, <span class="k">I</span>. Ha alaphelyzetet szeretnél, előbb X.</td></tr><tr><td>Üres az Action Editor</td><td>Egér a 3D nézet fölé, és <span class="k">A</span></td></tr><tr><td>Nem tudom kijelölni a fogantyút</td><td>Kattints a csontvázra, majd <span class="k">Ctrl</span> <span class="k">Tab</span></td></tr><tr><td>Minden mozdításom rögzül</td><td>Kapcsold ki az automatikus kulcsozást</td></tr></table>
+</section>
+
+<!-- 23 -->
+<section class="sotet">
+<h2>Gyorsbillentyűk</h2>
+<div class="grid keys"><div class="g"><p class="kk"><span class="k">R</span></p><p>Forgatás</p></div><div class="g"><p class="kk"><span class="k">G</span></p><p>Mozgatás</p></div><div class="g"><p class="kk"><span class="k">A</span></p><p>Minden kijelölése</p></div><div class="g"><p class="kk"><span class="k">I</span></p><p>Kulcs</p></div><div class="g"><p class="kk"><span class="k">Szóköz</span></p><p>Lejátszás</p></div><div class="g"><p class="kk"><span class="k">N</span></p><p>Oldalsó panel</p></div><div class="g"><p class="kk"><span class="k">Ctrl</span> <span class="k">Tab</span></p><p>Pose Mode</p></div><div class="g"><p class="kk"><span class="k">Alt</span> <span class="k">G</span></p><p>Mozgatás nullázása</p></div><div class="g"><p class="kk"><span class="k">Alt</span> <span class="k">R</span></p><p>Forgatás nullázása</p></div><div class="g"><p class="kk"><span class="k">T</span></p><p>Átmenet típusa (Action Editorban)</p></div><div class="g"><p class="kk"><span class="k">Ctrl</span> <span class="k">Z</span></p><p>Visszavonás</p></div><div class="g"><p class="kk"><span class="k">F12</span></p><p>Kocka renderelése</p></div></div>
+<div class="tip"><p>A billentyű mindig arra az ablakra hat, amelyik fölött az egér áll.</p></div>
+</section>
+
+<!-- 24 -->
+<section class="vil">
+<h2>Saját figura: a rajz és a telepítés</h2>
+<div class="cards two">
+<div class="box a"><h3>Így készítsd elő a PSD-t</h3>
+<p>RGB, 8 bites fájl, szemből álló, <b>összerakott</b> kétlábú figurával.</p>
+<p>Minden mozgó rész külön réteg. Az ízületek vége lekerekített, és a részek egymás alá nyúlnak.</p>
+<p>A rétegek neve: <span class="c">Fej</span> <span class="c">Torzs</span> <span class="c">Nadrag</span> <span class="c">Felkar_J</span> <span class="c">Alkar_J</span> <span class="c">Kez_J</span> <span class="c">Comb_B</span> <span class="c">Labszar_B</span> <span class="c">Cipo_B</span> <span class="c">Szemfeherje_J</span> <span class="c">Pupilla_J</span> <span class="c">Szaj</span></p>
+<p>J és B: a figura saját jobbja és balja.</p>
+<p><a href="Minta_nyul_retegezett.psd" download>Minta PSD letöltése (19 MB)</a></p></div>
+<div class="box c"><h3>Így telepítsd a Papírfigurát</h3>
+<p>Blenderben: <b>Edit &gt; Preferences &gt; Get Extensions</b>.</p>
+<p>A jobb felső kis nyílnál: <b>Install from Disk</b>.</p>
+<p>Válaszd ki a <span class="c">papirfigura_1.0.1.zip</span> fájlt. Kicsomagolni nem kell.</p>
+<p>A 3D nézet fölött nyomj <span class="k">N</span>-t: megjelenik a <b>Papírfigura</b> fül.</p></div></div>
+<div class="tip"><p>Az effekteket, a szöveg- és az alakzatrétegeket mentés előtt raszterizáld, különben kimaradnak a beolvasásból.</p></div>
+</section>
+
+<!-- 25 -->
+<section class="vil">
+<h2>Saját figura: négy lépés a panelen</h2>
+<div class="cards"><div class="card" style="width:394px"><img src="img/lepes-1.jpg" alt="A nyúl különálló testrészei" style="width:394px;height:394px;"><div class="ct"><h3>1. Beolvasás</h3><p><b>PSD</b> gomb, új, üres fájlban. Ami piros, annak válaszd ki a testrészét.</p></div></div><div class="card" style="width:394px"><img src="img/lepes-2.jpg" alt="A nyúl az ízületek jelölőivel" style="width:394px;height:394px;"><div class="ct"><h3>2. Ízületek</h3><p><b>Ízületek elhelyezése</b>, majd <span class="k">G</span>-vel igazítsd a jelölőket.</p></div></div><div class="card" style="width:394px"><img src="img/lepes-3.jpg" alt="A nyúl a kész fogantyúkkal" style="width:394px;height:394px;"><div class="ct"><h3>3. Csontváz</h3><p><b>Csontváz elkészítése</b>. Megjelennek a fogantyúk.</p></div></div><div class="card" style="width:394px"><img src="img/lepes-4.jpg" alt="A nyúl felemelt karokkal" style="width:394px;height:394px;"><div class="ct"><h3>4. Mozgatás</h3><p><b>Új mozgás</b>, póz, majd <b>Teljes póz kulcsozása</b>.</p></div></div></div><div class="tip"><p>Elcsúszott egy ízület? <b>Szétszedés, javítás</b>, igazítsd meg, és készítsd el újra a csontvázat. A mozgásaid megmaradnak. A kapcsolók és az Alaphelyzet gomb is ezen a panelen vannak, a nyúlhoz is.</p></div>
+</section>
+
+</div>
+
+<div id="bar"><button id="prev" aria-label="Előző dia">←</button><span id="num"></span><button id="next" aria-label="Következő dia">→</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>{s.hidden=j!==i;s.querySelectorAll('video').forEach(v=>{if(j===i){v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})}else v.pause()})});document.getElementById('num').textContent=(i+1)+' / '+S.length;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen();}});
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+let x0=null;addEventListener('touchstart',e=>{document.body.classList.add('touch');x0=e.touches[0].clientX});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+addEventListener('hashchange',()=>{const n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)go(n)});
+fit();let h=1;try{h=parseInt(location.hash.slice(1))||1}catch(e){}go(h-1);
+</script>
+</body></html>
